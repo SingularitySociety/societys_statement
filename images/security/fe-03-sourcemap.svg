@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" width="760" height="280" role="img" aria-labelledby="t d">
+  <title id="t">ソースマップ（対応表）を公開の置き場に置かない</title>
+  <desc id="d">左の避けたい例では、公開の置き場に圧縮したプログラムと対応表の両方があり、だれでも元のプログラム、あとで直すというメモ、社内の住所を読める。右の改善例では、公開の置き場には圧縮したプログラムだけを置き、対応表は作る人の手元や不具合調査用の非公開の場所に置く。</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif; font-size: 13px; fill: #222; }
+    .bad { fill: #b42318; font-weight: bold; font-size: 15px; }
+    .good { fill: #067647; font-weight: bold; font-size: 15px; }
+    .screen { fill: #fff; stroke: #9a9a9a; }
+    .field { fill: #fff; stroke: #b0b0b0; }
+    .muted { fill: #6b6b6b; font-size: 12px; }
+    .btn { fill: #1f5fbf; }
+    .btntext { fill: #fff; font-weight: bold; }
+    .caption { font-size: 13px; fill: #444; }
+    .h { font-weight: bold; font-size: 15px; }
+    .small { font-size: 12px; }
+    .arrow { stroke: #555; stroke-width: 1.5; fill: none; marker-end: url(#ah); }
+    .redarrow { stroke: #b42318; stroke-width: 1.8; fill: none; marker-end: url(#ahr); }
+    .greenarrow { stroke: #067647; stroke-width: 1.8; fill: none; marker-end: url(#ahg); }
+    .redbox { fill: #fdecea; stroke: #b42318; }
+    .greenbox { fill: #e8f5ee; stroke: #067647; }
+    .redtext { fill: #b42318; font-weight: bold; }
+    .greentext { fill: #067647; font-weight: bold; }
+    .divider { stroke: #ddd; stroke-dasharray: 4 4; }
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker>
+    <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b42318"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#067647"/></marker>
+  </defs>
+  <rect width="760" height="280" fill="#fff"/>
+  <line x1="385" y1="10" x2="385" y2="290" class="divider"/>
+  <text x="20" y="24" class="bad">避けたい例</text>
+  <rect x="20" y="40" width="150" height="130" rx="6" class="screen"/>
+  <text x="32" y="62" class="small muted">公開の置き場</text>
+  <rect x="30" y="74" width="130" height="34" rx="4" class="field"/>
+  <text x="40" y="96" class="small">圧縮版 app.js</text>
+  <rect x="30" y="118" width="130" height="34" rx="4" class="redbox"/>
+  <text x="40" y="140" class="small redtext">対応表 app.js.map</text>
+  <path d="M174,105 L214,105" class="redarrow"/>
+  <rect x="218" y="40" width="152" height="130" rx="6" class="redbox"/>
+  <text x="230" y="62" class="small redtext">だれでも読める</text>
+  <text x="230" y="88" class="small">・元のプログラム</text>
+  <text x="230" y="110" class="small">・「あとで直す」</text>
+  <text x="230" y="128" class="small">　のメモ</text>
+  <text x="230" y="150" class="small">・社内の住所</text>
+  <rect x="20" y="190" width="350" height="40" rx="6" class="redbox"/>
+  <text x="195" y="215" text-anchor="middle" class="redtext">元の形にほぼそのまま戻される</text>
+  <text x="20" y="262" class="caption">対応表は、圧縮をほどく「答え」</text>
+
+  <text x="400" y="24" class="good">改善例</text>
+  <rect x="400" y="40" width="150" height="130" rx="6" class="screen"/>
+  <text x="412" y="62" class="small muted">公開の置き場</text>
+  <rect x="410" y="74" width="130" height="34" rx="4" class="field"/>
+  <text x="420" y="96" class="small">圧縮版 app.js</text>
+  <text x="412" y="140" class="small">対応表は置かない</text>
+  <rect x="570" y="40" width="170" height="130" rx="6" class="greenbox"/>
+  <text x="582" y="62" class="small greentext">非公開の場所</text>
+  <rect x="580" y="74" width="150" height="34" rx="4" class="field"/>
+  <text x="590" y="96" class="small">対応表 app.js.map</text>
+  <text x="582" y="132" class="small">作る人の手元や</text>
+  <text x="582" y="152" class="small">不具合調査の場所</text>
+  <rect x="400" y="190" width="340" height="40" rx="6" class="greenbox"/>
+  <text x="570" y="215" text-anchor="middle" class="greentext">読むのに大きな手間がかかる</text>
+  <text x="400" y="262" class="caption">ただし秘密を書かないことが先（第2章）</text>
+</svg>

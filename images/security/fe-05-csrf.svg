@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" width="760" height="290" role="img" aria-labelledby="t d">
+  <title id="t">ほかのサイトからの頼みごとを通さない</title>
+  <desc id="d">左の避けたい例では、利用者が銀行にログインしたまま悪いページを開くと、悪いページが裏で送金を頼み、ブラウザが銀行の入館証を自動で添えるので、銀行は本人の頼みと見なして送金する。右の改善例では、ほかのサイトからの頼みにはブラウザが入館証を添えず、正規の画面だけが持つ合言葉もないので、銀行が断る。</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif; font-size: 13px; fill: #222; }
+    .bad { fill: #b42318; font-weight: bold; font-size: 15px; }
+    .good { fill: #067647; font-weight: bold; font-size: 15px; }
+    .screen { fill: #fff; stroke: #9a9a9a; }
+    .field { fill: #fff; stroke: #b0b0b0; }
+    .muted { fill: #6b6b6b; font-size: 12px; }
+    .btn { fill: #1f5fbf; }
+    .btntext { fill: #fff; font-weight: bold; }
+    .caption { font-size: 13px; fill: #444; }
+    .h { font-weight: bold; font-size: 15px; }
+    .small { font-size: 12px; }
+    .arrow { stroke: #555; stroke-width: 1.5; fill: none; marker-end: url(#ah); }
+    .redarrow { stroke: #b42318; stroke-width: 1.8; fill: none; marker-end: url(#ahr); }
+    .greenarrow { stroke: #067647; stroke-width: 1.8; fill: none; marker-end: url(#ahg); }
+    .redbox { fill: #fdecea; stroke: #b42318; }
+    .greenbox { fill: #e8f5ee; stroke: #067647; }
+    .redtext { fill: #b42318; font-weight: bold; }
+    .greentext { fill: #067647; font-weight: bold; }
+    .divider { stroke: #ddd; stroke-dasharray: 4 4; }
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker>
+    <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b42318"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#067647"/></marker>
+  </defs>
+  <rect width="760" height="290" fill="#fff"/>
+  <line x1="385" y1="10" x2="385" y2="290" class="divider"/>
+  <text x="20" y="24" class="bad">避けたい例</text>
+  <rect x="20" y="40" width="350" height="50" rx="6" class="redbox"/>
+  <text x="32" y="70" class="small">悪いページ：裏で「10万円送れ」を送る</text>
+  <path d="M195,94 L195,114" class="redarrow"/>
+  <rect x="20" y="118" width="350" height="50" rx="6" class="screen"/>
+  <text x="32" y="140" class="small muted">利用者のブラウザ（銀行にログイン中）</text>
+  <text x="32" y="159" class="small">銀行の入館証を自動で添える</text>
+  <path d="M195,172 L195,192" class="redarrow"/>
+  <rect x="20" y="196" width="350" height="50" rx="6" class="screen"/>
+  <text x="32" y="218" class="small muted">銀行</text>
+  <text x="32" y="237" class="small redtext">本人の頼みに見える → 送金してしまう</text>
+
+  <text x="400" y="24" class="good">改善例</text>
+  <rect x="400" y="40" width="340" height="50" rx="6" class="redbox"/>
+  <text x="412" y="70" class="small">悪いページ：裏で「10万円送れ」を送る</text>
+  <path d="M570,94 L570,114" class="greenarrow"/>
+  <rect x="400" y="118" width="340" height="50" rx="6" class="screen"/>
+  <text x="412" y="140" class="small muted">利用者のブラウザ</text>
+  <text x="412" y="159" class="small">ほかのサイトからなので入館証を添えない</text>
+  <path d="M570,172 L570,192" class="greenarrow"/>
+  <rect x="400" y="196" width="340" height="50" rx="6" class="greenbox"/>
+  <text x="412" y="218" class="small muted">銀行</text>
+  <text x="412" y="237" class="small greentext">入館証も合言葉もない → 断る</text>
+  <text x="20" y="276" class="caption">守り：入館証の SameSite、正規の画面だけが持つ合言葉（トークン）</text>
+</svg>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" width="760" height="290" role="img" aria-labelledby="t d">
+  <title id="t">注文番号を書き換えたときの裏側の答え</title>
+  <desc id="d">左は住所の注文番号を1001から1002に書き換えると、鈴木さんの名前と住所と注文が表示される。右は同じ書き換えに対して、裏側が持ち主を確かめ、見つかりませんと返す。</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif; font-size: 13px; fill: #222; }
+    .bad { fill: #b42318; font-weight: bold; font-size: 15px; }
+    .good { fill: #067647; font-weight: bold; font-size: 15px; }
+    .screen { fill: #fff; stroke: #9a9a9a; }
+    .badbox { fill: #fef3f2; stroke: #b42318; }
+    .goodbox { fill: #ecfdf3; stroke: #067647; }
+    .infobox { fill: #eef4ff; stroke: #1f5fbf; }
+    .muted { fill: #6b6b6b; font-size: 12px; }
+    .caption { font-size: 13px; fill: #444; }
+    .h { font-weight: bold; font-size: 15px; }
+    .small { font-size: 12px; }
+    .mono { font-family: Menlo, Consolas, monospace; font-size: 12px; }
+    .redt { fill: #b42318; font-weight: bold; }
+    .greent { fill: #067647; font-weight: bold; }
+    .bluet { fill: #1f5fbf; font-weight: bold; }
+    .line { stroke: #6b6b6b; stroke-width: 1.5; fill: none; }
+    .redline { stroke: #b42318; stroke-width: 2; fill: none; }
+    .greenline { stroke: #067647; stroke-width: 2; fill: none; }
+    .blueline { stroke: #1f5fbf; stroke-width: 2; fill: none; }
+    .dash { stroke: #9a9a9a; stroke-width: 1.5; fill: none; stroke-dasharray: 6 4; }
+    .divider { stroke: #d5d5d5; stroke-width: 1; }
+  </style>
+  <defs>
+    <marker id="a-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b6b6b"/></marker>
+    <marker id="a-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b42318"/></marker>
+    <marker id="a-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#067647"/></marker>
+    <marker id="a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fbf"/></marker>
+  </defs>
+  <rect width="760" height="290" fill="#fff"/>
+  <text x="20" y="24" class="bad">避けたい例</text>
+  <text x="400" y="24" class="good">改善例</text>
+  <line x1="380" y1="10" x2="380" y2="280" class="divider"/>
+  <rect x="20" y="40" width="340" height="32" rx="4" class="screen"/>
+  <text x="32" y="61" class="mono">shop.example.com/orders/</text>
+  <text x="206" y="61" class="redt">1002</text>
+  <text x="250" y="61" class="muted">← 元は 1001</text>
+  <text x="20" y="96" class="small">ログイン中：佐藤さん</text>
+  <rect x="400" y="40" width="340" height="32" rx="4" class="screen"/>
+  <text x="412" y="61" class="mono">shop.example.com/orders/</text>
+  <text x="586" y="61" class="redt">1002</text>
+  <text x="630" y="61" class="muted">← 元は 1001</text>
+  <text x="400" y="96" class="small">ログイン中：佐藤さん</text>
+  <rect x="20" y="110" width="340" height="110" rx="6" class="badbox"/>
+  <text x="36" y="136">注文 1002</text>
+  <text x="36" y="158">お名前：鈴木 様</text>
+  <text x="36" y="180">お届け先：大阪府大阪市…</text>
+  <text x="36" y="202">商品：ワイヤレスイヤホン</text>
+  <text x="20" y="250" class="caption">ログインしているかだけを確かめ、</text>
+  <text x="20" y="272" class="caption">持ち主かどうかを確かめていない</text>
+  <rect x="400" y="110" width="340" height="110" rx="6" class="goodbox"/>
+  <text x="570" y="150" text-anchor="middle" class="greent">見つかりません</text>
+  <text x="570" y="176" text-anchor="middle" class="greent">（佐藤さんの注文ではない）</text>
+  <text x="400" y="250" class="caption">裏側が「注文1002は佐藤さんのものか」を</text>
+  <text x="400" y="272" class="caption">確かめ、他人のものなら存在しない扱い</text>
+</svg>

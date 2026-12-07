@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 296" width="760" height="296" role="img" aria-labelledby="t d">
+  <title id="t">本物の画面を透明な枠に入れさせない</title>
+  <desc id="d">左の避けたい例では、悪いページの受け取るボタンの真上に、透明にした本物のサービスの送金ボタンが重なっており、押すと本物の送金が実行される。右の改善例では、本物のサービスが枠への表示を断る札を付けているので、重ねる物が空になり、押しても何も起きない。</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif; font-size: 13px; fill: #222; }
+    .bad { fill: #b42318; font-weight: bold; font-size: 15px; }
+    .good { fill: #067647; font-weight: bold; font-size: 15px; }
+    .screen { fill: #fff; stroke: #9a9a9a; }
+    .field { fill: #fff; stroke: #b0b0b0; }
+    .muted { fill: #6b6b6b; font-size: 12px; }
+    .btn { fill: #1f5fbf; }
+    .btntext { fill: #fff; font-weight: bold; }
+    .caption { font-size: 13px; fill: #444; }
+    .h { font-weight: bold; font-size: 15px; }
+    .small { font-size: 12px; }
+    .arrow { stroke: #555; stroke-width: 1.5; fill: none; marker-end: url(#ah); }
+    .redarrow { stroke: #b42318; stroke-width: 1.8; fill: none; marker-end: url(#ahr); }
+    .greenarrow { stroke: #067647; stroke-width: 1.8; fill: none; marker-end: url(#ahg); }
+    .redbox { fill: #fdecea; stroke: #b42318; }
+    .greenbox { fill: #e8f5ee; stroke: #067647; }
+    .redtext { fill: #b42318; font-weight: bold; }
+    .greentext { fill: #067647; font-weight: bold; }
+    .divider { stroke: #ddd; stroke-dasharray: 4 4; }
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker>
+    <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b42318"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#067647"/></marker>
+  </defs>
+  <rect width="760" height="296" fill="#fff"/>
+  <line x1="385" y1="10" x2="385" y2="290" class="divider"/>
+  <text x="20" y="24" class="bad">避けたい例</text>
+  <rect x="20" y="40" width="350" height="170" rx="6" class="screen"/>
+  <text x="32" y="62" class="small muted">悪いページ（見えている画面）</text>
+  <text x="32" y="92" class="h">プレゼントが当たりました</text>
+  <rect x="100" y="140" width="150" height="40" rx="6" fill="#d97706"/>
+  <text x="175" y="165" text-anchor="middle" class="btntext">受け取る</text>
+  <rect x="90" y="130" width="170" height="60" rx="6" fill="none" stroke="#b42318" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="268" y="150" class="small redtext">透明な本物の</text>
+  <text x="268" y="168" class="small redtext">「送金」ボタン</text>
+  <rect x="20" y="222" width="350" height="40" rx="6" class="redbox"/>
+  <text x="195" y="247" text-anchor="middle" class="redtext">押すと、本物の送金が実行される</text>
+
+  <text x="400" y="24" class="good">改善例</text>
+  <rect x="400" y="40" width="340" height="170" rx="6" class="screen"/>
+  <text x="412" y="62" class="small muted">悪いページ（見えている画面）</text>
+  <text x="412" y="92" class="h">プレゼントが当たりました</text>
+  <rect x="490" y="140" width="150" height="40" rx="6" fill="#d97706"/>
+  <text x="565" y="165" text-anchor="middle" class="btntext">受け取る</text>
+  <text x="412" y="118" class="small greentext">本物は枠への表示を断る札を付けている</text>
+  <text x="652" y="158" class="small">重ねる物が</text>
+  <text x="652" y="176" class="small">空になる</text>
+  <rect x="400" y="222" width="340" height="40" rx="6" class="greenbox"/>
+  <text x="570" y="247" text-anchor="middle" class="greentext">押しても何も起きない</text>
+  <text x="20" y="282" class="caption">守り：frame-ancestors 'none'（CSP）と X-Frame-Options: DENY</text>
+</svg>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" width="760" height="310" role="img" aria-labelledby="t d">
+  <title id="t">サーバーに内側の住所を取りに行かせる攻撃</title>
+  <desc id="d">左は外の人がサーバーに 169.254.169.254 を取りに行かせ、サーバーが内側の網の中からクラウドの鍵を取って外の人に渡してしまう。右はサーバーが行き先の許可リストを見て、内側の住所を断る。</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif; font-size: 13px; fill: #222; }
+    .bad { fill: #b42318; font-weight: bold; font-size: 15px; }
+    .good { fill: #067647; font-weight: bold; font-size: 15px; }
+    .screen { fill: #fff; stroke: #9a9a9a; }
+    .badbox { fill: #fef3f2; stroke: #b42318; }
+    .goodbox { fill: #ecfdf3; stroke: #067647; }
+    .infobox { fill: #eef4ff; stroke: #1f5fbf; }
+    .muted { fill: #6b6b6b; font-size: 12px; }
+    .caption { font-size: 13px; fill: #444; }
+    .h { font-weight: bold; font-size: 15px; }
+    .small { font-size: 12px; }
+    .mono { font-family: Menlo, Consolas, monospace; font-size: 12px; }
+    .redt { fill: #b42318; font-weight: bold; }
+    .greent { fill: #067647; font-weight: bold; }
+    .bluet { fill: #1f5fbf; font-weight: bold; }
+    .line { stroke: #6b6b6b; stroke-width: 1.5; fill: none; }
+    .redline { stroke: #b42318; stroke-width: 2; fill: none; }
+    .greenline { stroke: #067647; stroke-width: 2; fill: none; }
+    .blueline { stroke: #1f5fbf; stroke-width: 2; fill: none; }
+    .dash { stroke: #9a9a9a; stroke-width: 1.5; fill: none; stroke-dasharray: 6 4; }
+    .divider { stroke: #d5d5d5; stroke-width: 1; }
+  </style>
+  <defs>
+    <marker id="a-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b6b6b"/></marker>
+    <marker id="a-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b42318"/></marker>
+    <marker id="a-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#067647"/></marker>
+    <marker id="a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fbf"/></marker>
+  </defs>
+  <rect width="760" height="310" fill="#fff"/>
+  <text x="20" y="24" class="bad">避けたい例</text>
+  <text x="400" y="24" class="good">改善例</text>
+  <line x1="380" y1="10" x2="380" y2="300" class="divider"/>
+  <rect x="20" y="110" width="80" height="60" rx="6" class="screen"/>
+  <text x="60" y="136" text-anchor="middle" class="small">外の人</text>
+  <text x="60" y="158" text-anchor="middle" class="muted">（攻撃者）</text>
+  <rect x="120" y="40" width="240" height="190" rx="8" class="dash"/>
+  <text x="130" y="60" class="muted">内側の網（外からは入れない）</text>
+  <rect x="136" y="110" width="90" height="60" rx="6" class="infobox"/>
+  <text x="181" y="145" text-anchor="middle" class="small">サーバー</text>
+  <rect x="246" y="92" width="104" height="96" rx="6" class="badbox"/>
+  <text x="298" y="116" text-anchor="middle" class="small">169.254.</text>
+  <text x="298" y="138" text-anchor="middle" class="small">169.254</text>
+  <text x="298" y="160" text-anchor="middle" class="small">クラウドの鍵</text>
+  <line x1="102" y1="128" x2="132" y2="128" class="redline" marker-end="url(#a-red)"/>
+  <line x1="228" y1="128" x2="242" y2="128" class="redline" marker-end="url(#a-red)"/>
+  <line x1="242" y1="156" x2="230" y2="156" class="redline" marker-end="url(#a-red)"/>
+  <line x1="132" y1="156" x2="104" y2="156" class="redline" marker-end="url(#a-red)"/>
+  <text x="20" y="260" class="caption">「この住所の中身を取ってきて」で</text>
+  <text x="20" y="282" class="caption">内側の住所を指定され、鍵を持ち出される</text>
+  <rect x="400" y="110" width="80" height="60" rx="6" class="screen"/>
+  <text x="440" y="136" text-anchor="middle" class="small">外の人</text>
+  <text x="440" y="158" text-anchor="middle" class="muted">（攻撃者）</text>
+  <rect x="500" y="40" width="240" height="190" rx="8" class="dash"/>
+  <text x="510" y="60" class="muted">内側の網</text>
+  <rect x="516" y="92" width="100" height="96" rx="6" class="goodbox"/>
+  <text x="566" y="116" text-anchor="middle" class="small">サーバー</text>
+  <text x="566" y="138" text-anchor="middle" class="small">許可リスト</text>
+  <text x="566" y="160" text-anchor="middle" class="small">img.example</text>
+  <line x1="482" y1="128" x2="512" y2="128" class="line" marker-end="url(#a-gray)"/>
+  <line x1="618" y1="140" x2="626" y2="140" class="redline"/>
+  <text x="622" y="128" text-anchor="middle" class="redt">×</text>
+  <rect x="628" y="92" width="100" height="96" rx="6" class="screen"/>
+  <text x="678" y="116" text-anchor="middle" class="small">169.254.</text>
+  <text x="678" y="138" text-anchor="middle" class="small">169.254</text>
+  <text x="678" y="172" text-anchor="middle" class="redt">届かない</text>
+  <text x="400" y="260" class="caption">行き先を許可リストで決め、</text>
+  <text x="400" y="282" class="caption">内側の住所は断る</text>
+</svg>

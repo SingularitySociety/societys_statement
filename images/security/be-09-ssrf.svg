@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" width="760" height="310" role="img" aria-labelledby="t d">
   <title id="t">サーバーに内側の住所を取りに行かせる攻撃</title>
-  <desc id="d">左は外の人がサーバーに 169.254.169.254 を取りに行かせ、サーバーが内側の網の中からクラウドの鍵を取って外の人に渡してしまう。右はサーバーが行き先の許可リストを見て、内側の住所を断る。</desc>
+  <desc id="d">左は外の人がサーバーに 169.254.169.254 を取りに行かせ、サーバーが内側の網の中からクラウドの鍵を取って外の人に渡してしまう。右はサーバーが行き先の許可リストを見て、最終的な行き先が内側の住所なら断る。</desc>
   <style>
     text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif; font-size: 13px; fill: #222; }
     .bad { fill: #b42318; font-weight: bold; font-size: 15px; }
@@ -64,9 +64,9 @@
   <line x1="618" y1="140" x2="626" y2="140" class="redline"/>
   <text x="622" y="128" text-anchor="middle" class="redt">×</text>
   <rect x="628" y="92" width="100" height="96" rx="6" class="screen"/>
-  <text x="678" y="116" text-anchor="middle" class="small">169.254.</text>
-  <text x="678" y="138" text-anchor="middle" class="small">169.254</text>
+  <text x="678" y="116" text-anchor="middle" class="small">内側・</text>
+  <text x="678" y="138" text-anchor="middle" class="small">鍵の住所</text>
   <text x="678" y="172" text-anchor="middle" class="redt">届かない</text>
   <text x="400" y="260" class="caption">行き先を許可リストで決め、</text>
-  <text x="400" y="282" class="caption">内側の住所は断る</text>
+  <text x="400" y="282" class="caption">最終的な行き先が内側なら断る</text>
 </svg>

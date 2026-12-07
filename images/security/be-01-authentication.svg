@@ -55,6 +55,6 @@
   <rect x="575" y="145" width="165" height="70" rx="6" class="goodbox"/>
   <text x="589" y="170">スマホの数字</text>
   <text x="589" y="192">4 8 2 9 1 3</text>
-  <text x="400" y="250" class="caption">漏れても合言葉そのものは分からない</text>
+  <text x="400" y="250" class="caption">漏れてもそのままは読めない（弱い合言葉は推測され得る）</text>
   <text x="400" y="272" class="caption">合言葉が漏れても、もう一つの確かめで止まる</text>
 </svg>

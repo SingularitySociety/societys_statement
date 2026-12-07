@@ -15,7 +15,7 @@ nav_order: 10
 
 - 判断は裏側で（[第1章](01-tamper.md)）
 - 秘密は表側に置かない（[第2章](02-secrets.md)・[第9章](09-sourcemap.md)）
-- 他人の文字は文字として出す（[第3章](03-xss.md)）
+- 他人の文字は、ページの部品ではなく文字として出す（[第3章](03-xss.md)）
 - ブラウザがだまされて動かないよう、入館証と札で指示する（[第4章](04-csrf.md)〜[第6章](06-headers.md)・[第8章](08-cookie.md)）
 - 外から来るものを信じすぎない（[第7章](07-third-party.md)）
 
@@ -32,7 +32,7 @@ nav_order: 10
 - [ ] ほかのサイトの枠に入れて表示させない札（`frame-ancestors` / `X-Frame-Options`）を付けている
 - [ ] ログイン後などの戻り先を、自分のサイトの中だけに限っている
 - [ ] 自分のページに入れたほかのサイトの枠に `sandbox` を付け、`postMessage` は送り主を確かめてから受け取っている
-- [ ] CSP を設定している（少なくとも報告だけの札から始めている）
+- [ ] CSP を設定している（少なくとも報告だけの札から始めている）。入力欄の送り先を限る `form-action` も付けている
 - [ ] `X-Content-Type-Options`・`Referrer-Policy`・`Strict-Transport-Security` を付けている
 - [ ] CORS は、必要な相手のサイトを名前で並べた一覧だけを許可している。来たサイトをそのまま書き返していない。JSONP を使っていない
 - [ ] サイト全体を `https` にし、混在コンテンツの警告が出ていない
@@ -65,7 +65,7 @@ AIに画面を作らせるときは、次のような指示を最初に渡して
   ログインの合鍵を localStorage に置かない。
   Cookie に uid などの利用者の番号や権限を入れて、それで利用者を判定しない。
 - 次のヘッダーを付ける：
-  Content-Security-Policy（frame-ancestors 'none' を含む）、X-Content-Type-Options: nosniff、
+  Content-Security-Policy（frame-ancestors 'none' と form-action 'self' を含む）、X-Content-Type-Options: nosniff、
   Referrer-Policy: strict-origin-when-cross-origin、Strict-Transport-Security。
 - ログイン後の戻り先は、自分のサイトの中の場所だけを許す。
 - 外部の script を読み込むときは integrity を付け、必要なものだけにする。
@@ -80,6 +80,7 @@ AIに画面を作らせるときは、次のような指示を最初に渡して
 
 - OWASP（Webの安全を研究する国際的な非営利団体）
   - [OWASP Top 10](https://owasp.org/www-project-top-ten/) — Webの弱点の上位10項目
+  - Web Security Testing Guide「[Testing for HTML Injection](https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/11-Client-side_Testing/03-Testing_for_HTML_Injection)」 — プログラムを使わないページの書き換え（[第3章](03-xss.md)）
   - [Cross Site Scripting Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html) — 文字を出す場所ごとの置き換え方（[第3章](03-xss.md)）
   - [Cross-Site Request Forgery Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html) — 合言葉と `SameSite` による対策（[第4章](04-csrf.md)）
   - [Clickjacking Defense Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Clickjacking_Defense_Cheat_Sheet.html) — 枠への表示を断る札（[第5章](05-frames-redirect.md)）
@@ -93,6 +94,7 @@ AIに画面を作らせるときは、次のような指示を最初に渡して
   - [オリジン間リソース共有 (CORS)](https://developer.mozilla.org/ja/docs/Web/HTTP/Guides/CORS) — ゆるめ方を間違えると、ほかのサイトがデータを読める（[第6章](06-headers.md)）
   - [混在コンテンツ](https://developer.mozilla.org/ja/docs/Web/Security/Defenses/Mixed_content) と [upgrade-insecure-requests](https://developer.mozilla.org/ja/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/upgrade-insecure-requests)（[第6章](06-headers.md)）
   - [HTTP Cookie の使用](https://developer.mozilla.org/ja/docs/Web/HTTP/Guides/Cookies) と [Set-Cookie](https://developer.mozilla.org/ja/docs/Web/HTTP/Reference/Headers/Set-Cookie) — `SameSite=Lax` は、ほかのサイトからでもリンクで移動するときなどには Cookie を送る（[第4章](04-csrf.md)）
+  - [form-action](https://developer.mozilla.org/ja/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/form-action) — 入力欄の送り先を限る CSP の指定（[第3章](03-xss.md)）
   - [connect-src](https://developer.mozilla.org/ja/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/connect-src) — プログラムが送り先にできる場所を限る CSP の指定（[第3章](03-xss.md)）
   - [サブリソース完全性（SRI）](https://developer.mozilla.org/ja/docs/Web/Security/Subresource_Integrity)
   - [ソースマップ](https://developer.mozilla.org/ja/docs/Glossary/Source_map)

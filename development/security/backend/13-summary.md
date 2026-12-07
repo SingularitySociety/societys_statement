@@ -2,7 +2,7 @@
 title: "まとめと出典 — Webの裏側（バックエンド）のセキュリティ"
 parent: "Webの裏側（バックエンド）のセキュリティを丁寧に"
 grand_parent: "開発の心得"
-nav_order: 12
+nav_order: 14
 ---
 
 # まとめと出典
@@ -23,6 +23,8 @@ nav_order: 12
 | 第8章 ファイル | 受け取ったファイル名を場所として使わない | 名前を裏側が付け直す |
 | 第9章 外を取りに行く | 指定された住所をそのまま信じない | 行き先を許可リストで決める |
 | 第10章 エラーと記録 | （攻撃する人も画面を読む） | 中身は裏側の記録に、伏せて残す |
+| 第11章 AIへの指示 | 記録やメールの中の文を、AIへの指示として信じない | AIに持たせる力を絞り、重要な操作は人が確かめる |
+| 第12章 門番（WAF） | 典型的な攻撃の形を、入口で止める | 門番は保険。判断は中の守りで |
 
 ## チェックリスト
 
@@ -82,6 +84,20 @@ nav_order: 12
 - [ ] 記録にパスワード・カードの番号・入館証・鍵を書いていない
 - [ ] ふだんと違う動き（大量の失敗、大量の送信）に気づく仕組みがある
 
+
+### AIへの指示（プロンプトインジェクション）
+
+- [ ] AIに読ませているもののうち、外の人が書ける欄（問い合わせ、メール、記録の `User-Agent` など）を一覧にしている
+- [ ] 外の人が書いた文字を読むAIに、「社内の秘密に触れる」と「外へ送る」を同時に持たせていない
+- [ ] AIに渡す道具と権限は、その仕事に要るものだけにしている
+- [ ] 返金・権限の変更・外へのメールなどは、人が確かめてから実行している
+- [ ] AIの答えを、そのまま倉庫への命令・サーバーへの命令・画面の部品にしていない
+
+### 門番（WAF）
+
+- [ ] 公開しているサービスの手前に WAF を置き、提供元のルールの一覧を使っている
+- [ ] 最初は記録だけで動かして誤検知を確かめてから、止める設定にした
+- [ ] サーバーには、門番を通った頼みごとしか届かない
 ## AI に作らせるときに頼む指示文の例
 
 AI に裏側を作らせるときは、最初にこう伝えておくと、この文章の穴の多くを避けられます。作った後の点検にも使えます。
@@ -107,6 +123,10 @@ AI に裏側を作らせるときは、最初にこう伝えておくと、こ�
 - ログインが必要な API の答えには Cache-Control: no-store（少なくとも private）を付け、
   CDN や共有のキャッシュに入れないでください。
 - エラーの画面には詳しい内容を出さず、ログにはパスワード・カード番号・トークンを書かないでください。
+- AI を組み込む場合、ユーザーの入力・メール・ログ・外部の文書など外から来た文字はすべて信用できない材料として扱い、
+  その AI に「社内の秘密へのアクセス」と「外部への送信」を同時に持たせないでください。
+  AI に渡すツールと権限は最小にし、返金・権限変更・外部へのメール送信などは人の承認を挟んでください。
+  AI の出力をそのまま SQL・シェルコマンド・HTML に使わないでください。
 
 作り終えたら、上の項目ごとに、守れているか・どのファイルのどこで守っているかを一覧にして報告してください。
 また、ユーザーを二人作り、片方がもう片方のデータを読む・書き換える・消すことができないことを確かめるテストを書いてください。
@@ -131,10 +151,20 @@ AI に裏側を作らせるときは、最初にこう伝えておくと、こ�
   - エラーの扱い — 利用者には詳しい中身を見せない。<https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html>
   - 記録（ログ） — 残すもの・書いてはいけないもの。<https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html>
 - MDN Web Docs（ブラウザを作る団体などが書く、Web の技術の解説サイト）「Cache-Control」 — 作り置きの扱いの指示。`private` は利用者のブラウザだけに作り置きを許し、`no-store` はどこにも作り置きさせない。<https://developer.mozilla.org/ja/docs/Web/HTTP/Reference/Headers/Cache-Control>、作り置きの全体像は「HTTP キャッシュ」<https://developer.mozilla.org/ja/docs/Web/HTTP/Guides/Caching>
+- OWASP「Top 10 for LLM Applications」の LLM01「Prompt Injection」 — AIへの指示の紛れ込みの説明と守り方（[第11章](11-prompt-injection.md)）。<https://genai.owasp.org/llmrisk/llm01-prompt-injection/>、作る人向けの手引き <https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html>
+- LevelBlue（Trustwave SpiderLabs）「Rogue AI Agents In Your SOCs and SIEMs – Indirect Prompt Injection via Log Files」（2025年） — 記録の `User-Agent` 欄に書いた指示で、記録を分析するAIの報告を変えた実験（[第11章](11-prompt-injection.md)）。<https://www.levelblue.com/blogs/spiderlabs-blog/rogue-ai-agents-in-your-socs-and-siems-indirect-prompt-injection-via-log-files>
+- 「EchoLeak: The First Real-World Zero-Click Prompt Injection Exploit in a Production LLM System」（2025年） — メール一通で Microsoft 365 Copilot から情報を持ち出せた穴（CVE-2025-32711）の論文（[第11章](11-prompt-injection.md)）。<https://arxiv.org/abs/2509.10540>
+- Invariant Labs「GitHub MCP Exploited: Accessing private repositories via MCP」（2025年） — 公開の作業依頼に仕込んだ指示で、非公開の置き場の中身が漏れた例（[第11章](11-prompt-injection.md)）。<https://invariantlabs.ai/blog/mcp-github-vulnerability>
+- Simon Willison「The lethal trifecta for AI agents」（2025年） — 秘密に触れる・外の文字を読む・外へ送る、の三つがそろう危険（[第11章](11-prompt-injection.md)）。<https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/>
+- WAF（[第12章](12-waf.md)）
+  - OWASP「Virtual Patching Cheat Sheet」 — 弱点を直すまでの間、入口で止めて時間を稼ぐ考え方。<https://cheatsheetseries.owasp.org/cheatsheets/Virtual_Patching_Cheat_Sheet.html>
+  - OWASP Core Rule Set — 多くの WAF で使える、攻撃の形の一覧。<https://coreruleset.org/>
+  - AWS WAF「AWS Managed Rules」と「ルールのアクション」（`Count` で止めずに記録する）。<https://docs.aws.amazon.com/waf/latest/developerguide/aws-managed-rule-groups.html>、<https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-action.html>
+  - Cloudflare「WAF Managed Rules」。<https://developers.cloudflare.com/waf/managed-rules/>
 - OWASP「Path Traversal」 — `../` で置き場の外のファイルに届く攻撃の説明。<https://owasp.org/www-community/attacks/Path_Traversal>
 
 この文章の実行結果（[第6章](06-business-logic.md)・[第7章](07-injection.md)・[第8章](08-files.md)）は、Node.js 26 で手元で動かして得たものです。
 
 ---
 
-← 前の章：[第10章 エラーと記録](10-errors-logs.md) ／ [目次へ](README.md)
+← 前の章：[第12章 入口の門番（WAF）を、安い保険として置く](12-waf.md) ／ [目次へ](README.md)

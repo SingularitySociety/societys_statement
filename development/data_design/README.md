@@ -1,7 +1,7 @@
 ---
 title: "データ設計の基礎 — 何を記録するかを決める"
 parent: "開発の心得"
-nav_order: 21
+nav_order: 23
 has_children: true
 has_toc: false
 ---

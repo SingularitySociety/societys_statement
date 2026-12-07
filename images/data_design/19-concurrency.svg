@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" width="760" height="280" role="img" aria-labelledby="t d">
+  <title id="t">保存を一つずつ行い、黙った上書きを止める</title>
+  <desc id="d">左は山田さんと佐藤さんが同じ空き枠を同時に読み、順に保存した結果、山田さんの予約が黙って上書きされて消えている。右は保存の関門が一つずつ順番に動き、山田さんの保存が終わってから佐藤さんの保存が始まり、読み直すと枠が埋まっているので止まり、「この時間は先に予約が入りました」と表示されている。</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif; font-size: 13px; fill: #222; }
+    .bad { fill: #b42318; font-weight: bold; font-size: 15px; }
+    .good { fill: #067647; font-weight: bold; font-size: 15px; }
+    .screen { fill: #fff; stroke: #9a9a9a; }
+    .caption { font-size: 13px; fill: #444; }
+    .h { font-weight: bold; }
+    .who { fill: #f4f4f4; stroke: #888; }
+    .file { fill: #fffbe6; stroke: #c9a227; stroke-width: 1.5; }
+    .ngbox { fill: #fde8e7; stroke: #e5a29d; }
+    .okbox { fill: #e8f5ee; stroke: #5aa47a; }
+    .code { font-family: Menlo, Consolas, monospace; font-size: 11px; }
+    .ng { fill: #b42318; }
+    .ok { fill: #067647; }
+    .small { font-size: 12px; }
+    .arrow { stroke: #555; stroke-width: 1.4; fill: none; marker-end: url(#a); }
+  </style>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#555"/></marker></defs>
+  <rect width="760" height="280" fill="#fff"/>
+
+  <text x="20" y="22" class="bad">避けたい例</text>
+  <rect x="20" y="34" width="340" height="210" rx="8" class="screen"/>
+  <rect x="36" y="50" width="96" height="44" rx="6" class="who"/><text x="46" y="70" class="small h">山田</text><text x="46" y="86" class="small">① 読む ③ 保存</text>
+  <rect x="36" y="150" width="96" height="44" rx="6" class="who"/><text x="46" y="170" class="small h">佐藤</text><text x="46" y="186" class="small">② 読む ④ 保存</text>
+  <rect x="190" y="88" width="150" height="66" rx="4" class="file"/>
+  <text x="200" y="110" class="small h">12/11 14:00 の枠</text>
+  <text x="200" y="130" class="code ng">c_001 → c_002</text>
+  <text x="200" y="146" class="small ng">山田さんが消えた</text>
+  <line x1="132" y1="72" x2="188" y2="104" class="arrow"/>
+  <line x1="132" y1="172" x2="188" y2="140" class="arrow"/>
+  <rect x="150" y="186" width="190" height="40" rx="6" class="ngbox"/>
+  <text x="160" y="204" class="small">山田さんの画面:</text><text x="160" y="220" class="small ng">「予約できました」のまま</text>
+  <text x="20" y="266" class="caption">後から保存したほうが、先の変更を黙って消す</text>
+
+  <text x="400" y="22" class="good">改善例</text>
+  <rect x="400" y="34" width="340" height="210" rx="8" class="screen"/>
+  <rect x="412" y="48" width="146" height="44" rx="6" class="who"/><text x="420" y="68" class="small h">山田</text><text x="420" y="84" class="small ok">① 読む・確かめる・書く</text>
+  <rect x="412" y="136" width="146" height="44" rx="6" class="who"/><text x="420" y="156" class="small h">佐藤（①のあと）</text><text x="420" y="172" class="small ng">② 読むと埋まっている</text>
+  <rect x="590" y="80" width="138" height="66" rx="4" class="file"/>
+  <text x="598" y="102" class="small h">12/11 14:00 の枠</text>
+  <text x="598" y="122" class="code">c_001</text>
+  <text x="598" y="138" class="small">関門で一つずつ</text>
+  <line x1="558" y1="70" x2="588" y2="96" class="arrow"/>
+  <line x1="558" y1="158" x2="588" y2="132" class="arrow" style="stroke-dasharray:4 3"/>
+  <rect x="500" y="190" width="228" height="44" rx="6" class="okbox"/>
+  <text x="510" y="208" class="small">佐藤さんの画面:</text><text x="510" y="226" class="small">「この時間は先に予約が入りました」</text>
+  <text x="400" y="266" class="caption">読んで、確かめて、書くまでを一つずつ行う</text>
+</svg>

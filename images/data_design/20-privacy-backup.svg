@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" width="760" height="280" role="img" aria-labelledby="t d">
+  <title id="t">git に入れるもの、入れないもの、戻せる写し</title>
+  <desc id="d">左はアプリのフォルダをそのまま git に入れていて、本物の会員データと API キーが履歴に残り、バックアップは同じパソコンに一つだけで戻したことがない。右はフォルダを、git に入れる形と見本、git に入れない本物のデータと鍵に分け、本物のデータは別の場所に毎日写しを取り、戻して点検するところまで確かめている。</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif; font-size: 13px; fill: #222; }
+    .bad { fill: #b42318; font-weight: bold; font-size: 15px; }
+    .good { fill: #067647; font-weight: bold; font-size: 15px; }
+    .screen { fill: #fff; stroke: #9a9a9a; }
+    .caption { font-size: 13px; fill: #444; }
+    .h { font-weight: bold; }
+    .git { fill: #eef2f8; stroke: #5b7db8; }
+    .local { fill: #fff6e5; stroke: #d9a440; }
+    .ngbox { fill: #fde8e7; stroke: #e5a29d; }
+    .okbox { fill: #e8f5ee; stroke: #5aa47a; }
+    .code { font-family: Menlo, Consolas, monospace; font-size: 11px; }
+    .ng { fill: #b42318; }
+    .ok { fill: #067647; }
+    .small { font-size: 12px; }
+    .arrow { stroke: #555; stroke-width: 1.4; fill: none; marker-end: url(#a); }
+  </style>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#555"/></marker></defs>
+  <rect width="760" height="280" fill="#fff"/>
+
+  <text x="20" y="22" class="bad">避けたい例</text>
+  <rect x="20" y="34" width="340" height="210" rx="8" class="screen"/>
+  <rect x="36" y="48" width="308" height="112" rx="6" class="git"/>
+  <text x="48" y="68" class="small h">git（履歴が全部残る）</text>
+  <text x="48" y="90" class="code">docs/data-model.md</text>
+  <text x="48" y="108" class="code ng">data/customers.json</text><text x="200" y="108" class="small ng">本物の個人情報</text>
+  <text x="48" y="126" class="code ng">config.json</text><text x="200" y="126" class="small ng">API キー入り</text>
+  <text x="48" y="148" class="small ng">消して記録し直しても、履歴に残る</text>
+  <rect x="36" y="172" width="308" height="56" rx="6" class="ngbox"/>
+  <text x="48" y="194" class="small">写し: 同じパソコンに一つ、手で</text>
+  <text x="48" y="214" class="small ng">戻したことは一度もない</text>
+  <text x="20" y="266" class="caption">全部を git に入れ、写しは取っただけ</text>
+
+  <text x="400" y="22" class="good">改善例</text>
+  <rect x="400" y="34" width="340" height="210" rx="8" class="screen"/>
+  <rect x="414" y="48" width="150" height="100" rx="6" class="git"/>
+  <text x="424" y="68" class="small h">git に入れる</text>
+  <text x="424" y="90" class="code">docs/data-model.md</text>
+  <text x="424" y="108" class="code">sample-data/</text>
+  <text x="424" y="126" class="code">scripts/check.mjs</text>
+  <rect x="576" y="48" width="150" height="100" rx="6" class="local"/>
+  <text x="586" y="68" class="small h">git に入れない</text>
+  <text x="586" y="90" class="code">data/</text><text x="630" y="90" class="small">本物</text>
+  <text x="586" y="108" class="code">.env</text><text x="630" y="108" class="small">鍵</text>
+  <text x="586" y="134" class="small">.gitignore に書く</text>
+  <line x1="651" y1="148" x2="651" y2="168" class="arrow"/>
+  <rect x="414" y="172" width="312" height="56" rx="6" class="okbox"/>
+  <text x="424" y="194" class="small">写し: 別の場所に毎日、自動で。30 日で消す</text>
+  <text x="424" y="214" class="small ok">戻す練習 → 第15章の点検まで</text>
+  <text x="400" y="266" class="caption">入れるものを分け、写しは戻せることを確かめる</text>
+</svg>

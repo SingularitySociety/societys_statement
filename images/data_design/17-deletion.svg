@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" width="760" height="280" role="img" aria-labelledby="t d">
+  <title id="t">指されている記録は、印をつけて残す</title>
+  <desc id="d">左はメニュー「パーマ」を本当に消したため、過去の予約から指した先が見つからず「？」になっている。右はパーマに「消した日時」の印がついて残り、過去の予約からはつながったまま、新しい予約の画面には出なくなっている。</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif; font-size: 13px; fill: #222; }
+    .bad { fill: #b42318; font-weight: bold; font-size: 15px; }
+    .good { fill: #067647; font-weight: bold; font-size: 15px; }
+    .screen { fill: #fff; stroke: #9a9a9a; }
+    .caption { font-size: 13px; fill: #444; }
+    .h { font-weight: bold; }
+    .thing { fill: #eef2f8; stroke: #5b7db8; }
+    .ghost { fill: #fff; stroke: #b42318; stroke-dasharray: 5 4; }
+    .event { fill: #fff6e5; stroke: #d9a440; }
+    .gone { fill: #f4f4f4; stroke: #aaa; }
+    .q { fill: #b42318; font-weight: bold; font-size: 22px; }
+    .link { stroke: #5b7db8; stroke-width: 1.5; fill: none; marker-end: url(#a); }
+    .broken { stroke: #b42318; stroke-width: 1.5; stroke-dasharray: 5 4; fill: none; marker-end: url(#b); }
+    .small { font-size: 12px; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5b7db8"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b42318"/></marker>
+  </defs>
+  <rect width="760" height="280" fill="#fff"/>
+
+  <text x="20" y="22" class="bad">避けたい例</text>
+  <rect x="20" y="34" width="340" height="210" rx="8" class="screen"/>
+  <rect x="40" y="60" width="130" height="50" rx="8" class="event"/><text x="52" y="82" class="h">予約 r_0042</text><text x="52" y="100" class="small">menuId: m_perm</text>
+  <rect x="40" y="130" width="130" height="50" rx="8" class="event"/><text x="52" y="152" class="h">予約 r_0057</text><text x="52" y="170" class="small">menuId: m_perm</text>
+  <rect x="230" y="90" width="110" height="60" rx="8" class="ghost"/><text x="285" y="128" class="q" text-anchor="middle">？</text>
+  <line x1="170" y1="86" x2="228" y2="108" class="broken"/>
+  <line x1="170" y1="154" x2="228" y2="134" class="broken"/>
+  <text x="40" y="214" class="small" style="fill:#b42318">パーマを本当に消した。指す先がない（参照切れ）</text>
+  <text x="20" y="266" class="caption">指されている記録を消して、つながりが切れる</text>
+
+  <text x="400" y="22" class="good">改善例</text>
+  <rect x="400" y="34" width="340" height="210" rx="8" class="screen"/>
+  <rect x="420" y="60" width="130" height="50" rx="8" class="event"/><text x="432" y="82" class="h">予約 r_0042</text><text x="432" y="100" class="small">menuId: m_perm</text>
+  <rect x="420" y="130" width="130" height="50" rx="8" class="event"/><text x="432" y="152" class="h">予約 r_0057</text><text x="432" y="170" class="small">menuId: m_perm</text>
+  <rect x="600" y="84" width="124" height="72" rx="8" class="gone"/>
+  <text x="612" y="106" class="h">パーマ</text>
+  <text x="612" y="126" class="small">deletedAt:</text>
+  <text x="612" y="144" class="small">2027-03-31</text>
+  <line x1="550" y1="86" x2="598" y2="104" class="link"/>
+  <line x1="550" y1="154" x2="598" y2="138" class="link"/>
+  <text x="420" y="206" class="small" style="fill:#067647">過去の予約とはつながったまま</text>
+  <text x="420" y="226" class="small" style="fill:#067647">新しい予約の画面には出さない</text>
+  <text x="400" y="266" class="caption">印をつけて残す。読むところを一つにして除く</text>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" width="760" height="280" role="img" aria-labelledby="t d">
+  <title id="t">データの形を一枚に書き、全部の画面がそれに従う</title>
+  <desc id="d">左は三つの画面がそれぞれ date、reservedAt、startTime という別々の名前で来店の日時を保存し、同じ予約がつながらない。右は三つの画面が一枚の「データの形」を読み、全部 startAt という一つの名前を使っている。</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif; font-size: 13px; fill: #222; }
+    .bad { fill: #b42318; font-weight: bold; font-size: 15px; }
+    .good { fill: #067647; font-weight: bold; font-size: 15px; }
+    .screen { fill: #fff; stroke: #9a9a9a; }
+    .caption { font-size: 13px; fill: #444; }
+    .h { font-weight: bold; }
+    .page { fill: #eef2f8; stroke: #5b7db8; }
+    .doc { fill: #fffbe6; stroke: #c9a227; stroke-width: 1.5; }
+    .code { font-family: Menlo, Consolas, monospace; font-size: 12px; }
+    .ng { fill: #b42318; }
+    .ok { fill: #067647; }
+    .arrow { stroke: #c9a227; stroke-width: 1.5; marker-end: url(#a); }
+  </style>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c9a227"/></marker></defs>
+  <rect width="760" height="280" fill="#fff"/>
+
+  <text x="20" y="22" class="bad">避けたい例</text>
+  <rect x="20" y="34" width="340" height="210" rx="8" class="screen"/>
+  <rect x="40" y="54" width="300" height="44" rx="6" class="page"/>
+  <text x="52" y="81">予約する画面</text><text x="200" y="81" class="code ng">date, time</text>
+  <rect x="40" y="110" width="300" height="44" rx="6" class="page"/>
+  <text x="52" y="137">予約一覧</text><text x="200" y="137" class="code ng">reservedAt</text>
+  <rect x="40" y="166" width="300" height="44" rx="6" class="page"/>
+  <text x="52" y="193">マイページ</text><text x="200" y="193" class="code ng">startTime</text>
+  <text x="40" y="232" style="font-size:12px; fill:#b42318">同じ「来店の日時」が三つの名前に</text>
+  <text x="20" y="266" class="caption">AI が画面ごとに、その場で項目の名前を決める</text>
+
+  <text x="400" y="22" class="good">改善例</text>
+  <rect x="400" y="34" width="340" height="210" rx="8" class="screen"/>
+  <rect x="418" y="70" width="130" height="130" rx="4" class="doc"/>
+  <text x="430" y="94" class="h">data-model.md</text>
+  <text x="430" y="122" class="code">id</text>
+  <text x="430" y="142" class="code">customerId</text>
+  <text x="430" y="162" class="code ok">startAt</text>
+  <text x="430" y="182" class="code">status</text>
+  <rect x="600" y="54" width="124" height="44" rx="6" class="page"/><text x="612" y="73">予約する画面</text><text x="612" y="90" class="code ok">startAt</text>
+  <rect x="600" y="110" width="124" height="44" rx="6" class="page"/><text x="612" y="129">予約一覧</text><text x="612" y="146" class="code ok">startAt</text>
+  <rect x="600" y="166" width="124" height="44" rx="6" class="page"/><text x="612" y="185">マイページ</text><text x="612" y="202" class="code ok">startAt</text>
+  <line x1="548" y1="110" x2="598" y2="78" class="arrow"/>
+  <line x1="548" y1="135" x2="598" y2="132" class="arrow"/>
+  <line x1="548" y1="160" x2="598" y2="186" class="arrow"/>
+  <text x="400" y="266" class="caption">一枚を AI に毎回読ませ、名前を一文字も違えない</text>
+</svg>

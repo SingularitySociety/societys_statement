@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" width="760" height="280" role="img" aria-labelledby="t d">
+  <title id="t">計算で出せるものは保存しない</title>
+  <desc id="d">左は会員の記録に生年月日と年齢の両方があり年齢が古いまま食い違い、予約の明細の合計と保存された合計金額も合わない。右は生年月日と明細だけを保存し、年齢と合計は表示のときに計算している。</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif; font-size: 13px; fill: #222; }
+    .bad { fill: #b42318; font-weight: bold; font-size: 15px; }
+    .good { fill: #067647; font-weight: bold; font-size: 15px; }
+    .screen { fill: #fff; stroke: #9a9a9a; }
+    .caption { font-size: 13px; fill: #444; }
+    .h { font-weight: bold; }
+    .thing { fill: #eef2f8; stroke: #5b7db8; }
+    .event { fill: #fff6e5; stroke: #d9a440; }
+    .ng { fill: #b42318; font-weight: bold; }
+    .calc { fill: #e8f5ee; stroke: #5aa47a; stroke-dasharray: 4 3; }
+    .calct { fill: #067647; }
+  </style>
+  <rect width="760" height="280" fill="#fff"/>
+
+  <text x="20" y="22" class="bad">避けたい例</text>
+  <rect x="20" y="34" width="340" height="210" rx="8" class="screen"/>
+  <rect x="40" y="50" width="300" height="70" rx="8" class="thing"/>
+  <text x="52" y="72" class="h">会員 c_001</text>
+  <text x="52" y="94">birthDate: 1992-05-20</text>
+  <text x="52" y="112">age: </text><text x="86" y="112" class="ng">34（2年前に保存）</text>
+  <rect x="40" y="132" width="300" height="96" rx="8" class="event"/>
+  <text x="52" y="154" class="h">予約 r_0002</text>
+  <text x="52" y="174">カット 3300 ＋ カラー 5500</text>
+  <text x="52" y="194">total: </text><text x="98" y="194" class="ng">8250</text>
+  <text x="52" y="216" style="font-size:12px; fill:#b42318">明細を直したのに合計が古いまま</text>
+  <text x="20" y="266" class="caption">元の値と計算した値の両方を保存して、食い違う</text>
+
+  <text x="400" y="22" class="good">改善例</text>
+  <rect x="400" y="34" width="340" height="210" rx="8" class="screen"/>
+  <rect x="420" y="50" width="180" height="70" rx="8" class="thing"/>
+  <text x="432" y="72" class="h">会員 c_001</text>
+  <text x="432" y="94">birthDate: 1992-05-20</text>
+  <rect x="612" y="64" width="112" height="40" rx="8" class="calc"/>
+  <text x="624" y="89" class="calct">年齢は計算</text>
+  <rect x="420" y="132" width="180" height="96" rx="8" class="event"/>
+  <text x="432" y="154" class="h">予約 r_0002</text>
+  <text x="432" y="176">カット 3300</text>
+  <text x="432" y="198">カラー 5500</text>
+  <rect x="612" y="160" width="112" height="40" rx="8" class="calc"/>
+  <text x="624" y="185" class="calct">合計 8800</text>
+  <text x="400" y="266" class="caption">元の値だけ保存し、使うときに計算する</text>
+</svg>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" width="760" height="280" role="img" aria-labelledby="t d">
+  <title id="t">画面と質問から逆算する</title>
+  <desc id="d">左は「名前・日時」だけの予約の表で、「今月の売上は？」「キャンセルが多い曜日は？」に答えられない。右は先に質問を並べ、それぞれに必要な記録（金額、状態、担当）を対応させている。</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif; font-size: 13px; fill: #222; }
+    .bad { fill: #b42318; font-weight: bold; font-size: 15px; }
+    .good { fill: #067647; font-weight: bold; font-size: 15px; }
+    .screen { fill: #fff; stroke: #9a9a9a; }
+    .head { fill: #eef2f8; stroke: #9a9a9a; }
+    .caption { font-size: 13px; fill: #444; }
+    .h { font-weight: bold; }
+    .q { fill: #fff6e5; stroke: #d9a440; }
+    .need { fill: #e8f5ee; stroke: #5aa47a; }
+    .x { fill: #b42318; font-weight: bold; font-size: 18px; }
+    .arrow { stroke: #5aa47a; stroke-width: 1.5; marker-end: url(#a); }
+  </style>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5aa47a"/></marker></defs>
+  <rect width="760" height="280" fill="#fff"/>
+
+  <text x="20" y="22" class="bad">避けたい例</text>
+  <rect x="20" y="34" width="340" height="210" rx="8" class="screen"/>
+  <text x="36" y="58" class="h">予約（表計算）</text>
+  <rect x="36" y="68" width="150" height="26" class="head"/><rect x="186" y="68" width="150" height="26" class="head"/>
+  <text x="46" y="86" class="h">名前</text><text x="196" y="86" class="h">日時</text>
+  <rect x="36" y="94" width="150" height="24" class="screen"/><rect x="186" y="94" width="150" height="24" class="screen"/>
+  <text x="46" y="111">山田 花子</text><text x="196" y="111">12/10 10:00</text>
+  <rect x="36" y="118" width="150" height="24" class="screen"/><rect x="186" y="118" width="150" height="24" class="screen"/>
+  <text x="46" y="135">佐藤 太郎</text><text x="196" y="135">12/10 11:00</text>
+  <rect x="36" y="160" width="300" height="30" rx="6" class="q"/>
+  <text x="48" y="180">今月の売上は？</text><text x="316" y="181" class="x" text-anchor="end">？</text>
+  <rect x="36" y="198" width="300" height="30" rx="6" class="q"/>
+  <text x="48" y="218">キャンセルが多い曜日は？</text><text x="316" y="219" class="x" text-anchor="end">？</text>
+  <text x="20" y="266" class="caption">入力欄をそのまま保存。後で知りたいことに答えられない</text>
+
+  <text x="400" y="22" class="good">改善例</text>
+  <rect x="400" y="34" width="340" height="210" rx="8" class="screen"/>
+  <text x="416" y="58" class="h">先に質問を書く → 必要な記録</text>
+  <rect x="416" y="72" width="150" height="34" rx="6" class="q"/><text x="426" y="94">今月の売上は？</text>
+  <rect x="606" y="72" width="120" height="34" rx="6" class="need"/><text x="616" y="94">払った金額・日付</text>
+  <line x1="566" y1="89" x2="604" y2="89" class="arrow"/>
+  <rect x="416" y="122" width="150" height="34" rx="6" class="q"/><text x="426" y="144">キャンセルが多い曜日</text>
+  <rect x="606" y="122" width="120" height="34" rx="6" class="need"/><text x="616" y="144">状態（消さない）</text>
+  <line x1="566" y1="139" x2="604" y2="139" class="arrow"/>
+  <rect x="416" y="172" width="150" height="34" rx="6" class="q"/><text x="426" y="194">忙しいスタッフは？</text>
+  <rect x="606" y="172" width="120" height="34" rx="6" class="need"/><text x="616" y="194">担当スタッフ</text>
+  <line x1="566" y1="189" x2="604" y2="189" class="arrow"/>
+  <text x="400" y="266" class="caption">質問ごとに必要な記録を決めてから、画面を作る</text>
+</svg>

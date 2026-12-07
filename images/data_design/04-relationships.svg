@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" role="img" aria-labelledby="t d">
+  <title id="t">1対多と多対多</title>
+  <desc id="d">左は会員の表の一つの欄に、二つの電話番号がカンマで区切って入っている。右は会員一人から二つの電話番号の記録へ線が伸び、それぞれに「携帯」「自宅」の札がつく。下にはスタッフとメニューを結ぶ対応表がある。</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif; font-size: 13px; fill: #222; }
+    .bad { fill: #b42318; font-weight: bold; font-size: 15px; }
+    .good { fill: #067647; font-weight: bold; font-size: 15px; }
+    .screen { fill: #fff; stroke: #9a9a9a; }
+    .headc { fill: #eef2f8; stroke: #9a9a9a; }
+    .caption { font-size: 13px; fill: #444; }
+    .h { font-weight: bold; }
+    .thing { fill: #eef2f8; stroke: #5b7db8; }
+    .part { fill: #f4f4f4; stroke: #9a9a9a; }
+    .map { fill: #fff6e5; stroke: #d9a440; }
+    .warn { fill: #b42318; font-size: 12px; }
+    .link { stroke: #5b7db8; stroke-width: 1.5; }
+  </style>
+  <rect width="760" height="300" fill="#fff"/>
+
+  <text x="20" y="22" class="bad">避けたい例</text>
+  <rect x="20" y="34" width="340" height="230" rx="8" class="screen"/>
+  <rect x="36" y="60" width="84" height="28" class="headc"/><rect x="120" y="60" width="224" height="28" class="headc"/>
+  <text x="46" y="79" class="h">会員</text><text x="128" y="79" class="h">電話番号</text>
+  <rect x="36" y="88" width="84" height="28" class="screen"/><rect x="120" y="88" width="224" height="28" class="screen"/>
+  <text x="44" y="107">山田 花子</text><text x="128" y="107" style="font-size:12px">090-1111-2222, 03-1234-5678</text>
+  <text x="36" y="148" class="warn">・「03-1234-5678 は誰？」が探しにくい</text>
+  <text x="36" y="170" class="warn">・片方だけ消す、札をつける、ができない</text>
+  <text x="36" y="192" class="warn">・区切りを間違えると全体が読めない</text>
+  <text x="20" y="286" class="caption">一つの欄にカンマ区切りで複数の値を入れる</text>
+
+  <text x="400" y="22" class="good">改善例</text>
+  <rect x="400" y="34" width="340" height="230" rx="8" class="screen"/>
+  <rect x="416" y="62" width="104" height="48" rx="8" class="thing"/>
+  <text x="428" y="82" class="h">c_001</text><text x="428" y="100">山田 花子</text>
+  <rect x="566" y="48" width="158" height="32" rx="6" class="part"/><text x="576" y="69">携帯 090-1111-2222</text>
+  <rect x="566" y="92" width="158" height="32" rx="6" class="part"/><text x="576" y="113">自宅 03-1234-5678</text>
+  <line x1="520" y1="80" x2="566" y2="64" class="link"/><line x1="520" y1="92" x2="566" y2="108" class="link"/>
+  <text x="416" y="150" class="h">多対多は対応表で</text>
+  <rect x="416" y="162" width="70" height="30" rx="6" class="thing"/><text x="428" y="182">s_01</text>
+  <rect x="416" y="210" width="70" height="30" rx="6" class="thing"/><text x="428" y="230">s_02</text>
+  <rect x="512" y="162" width="110" height="78" rx="6" class="map"/>
+  <text x="522" y="182">s_01 × カット</text><text x="522" y="204">s_01 × カラー</text><text x="522" y="226">s_02 × カット</text>
+  <rect x="650" y="162" width="76" height="30" rx="6" class="thing"/><text x="660" y="182">カット</text>
+  <rect x="650" y="210" width="76" height="30" rx="6" class="thing"/><text x="660" y="230">カラー</text>
+  <line x1="486" y1="177" x2="512" y2="190" class="link"/><line x1="486" y1="225" x2="512" y2="212" class="link"/>
+  <line x1="622" y1="190" x2="650" y2="177" class="link"/><line x1="622" y1="212" x2="650" y2="225" class="link"/>
+  <text x="400" y="286" class="caption">一つずつ分けて記録する。多対多はつながりを一件ずつ</text>
+</svg>

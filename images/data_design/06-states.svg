@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" width="760" height="280" role="img" aria-labelledby="t d">
+  <title id="t">状態は一つの欄で、移れる道を決める</title>
+  <desc id="d">左は「確定」「キャンセル」「来店済み」の三つのチェックボックスが全部ついていて、ありえない組み合わせになっている。右は「仮」「確定」「来店済み」「キャンセル」「無断キャンセル」の五つの状態が矢印でつながり、移れる道だけが描かれている。</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif; font-size: 13px; fill: #222; }
+    .bad { fill: #b42318; font-weight: bold; font-size: 15px; }
+    .good { fill: #067647; font-weight: bold; font-size: 15px; }
+    .screen { fill: #fff; stroke: #9a9a9a; }
+    .caption { font-size: 13px; fill: #444; }
+    .h { font-weight: bold; }
+    .box { fill: #fff; stroke: #555; stroke-width: 1.5; }
+    .check { stroke: #1f5fbf; stroke-width: 2.5; fill: none; }
+    .warn { fill: #b42318; font-size: 12px; }
+    .st { fill: #eef2f8; stroke: #5b7db8; }
+    .end { fill: #f4f4f4; stroke: #888; }
+    .arrow { stroke: #5b7db8; stroke-width: 1.5; fill: none; marker-end: url(#a); }
+  </style>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5b7db8"/></marker></defs>
+  <rect width="760" height="280" fill="#fff"/>
+
+  <text x="20" y="22" class="bad">避けたい例</text>
+  <rect x="20" y="34" width="340" height="210" rx="8" class="screen"/>
+  <text x="44" y="64" class="h">予約 r_0001</text>
+  <rect x="44" y="82" width="18" height="18" rx="3" class="box"/><path d="M48 91l4 4l7-9" class="check"/><text x="72" y="96">isConfirmed（確定）</text>
+  <rect x="44" y="114" width="18" height="18" rx="3" class="box"/><path d="M48 123l4 4l7-9" class="check"/><text x="72" y="128">isCancelled（キャンセル）</text>
+  <rect x="44" y="146" width="18" height="18" rx="3" class="box"/><path d="M48 155l4 4l7-9" class="check"/><text x="72" y="160">isVisited（来店済み）</text>
+  <text x="44" y="198" class="warn">キャンセルされたのに来店済み？</text>
+  <text x="44" y="218" class="warn">ありえない組み合わせが書けてしまう</text>
+  <text x="20" y="266" class="caption">「はい / いいえ」の欄を並べて状態を表す</text>
+
+  <text x="400" y="22" class="good">改善例</text>
+  <rect x="400" y="34" width="340" height="210" rx="8" class="screen"/>
+  <text x="416" y="58" class="h">status は一つ。移れる道だけ</text>
+  <rect x="416" y="120" width="56" height="32" rx="16" class="st"/><text x="444" y="141" text-anchor="middle">仮</text>
+  <rect x="510" y="120" width="64" height="32" rx="16" class="st"/><text x="542" y="141" text-anchor="middle">確定</text>
+  <rect x="620" y="72" width="104" height="32" rx="16" class="end"/><text x="672" y="93" text-anchor="middle">来店済み</text>
+  <rect x="620" y="120" width="104" height="32" rx="16" class="end"/><text x="672" y="141" text-anchor="middle">無断キャンセル</text>
+  <rect x="620" y="168" width="104" height="32" rx="16" class="end"/><text x="672" y="189" text-anchor="middle">キャンセル</text>
+  <line x1="472" y1="136" x2="508" y2="136" class="arrow"/>
+  <path d="M574 130 Q 596 96 618 90" class="arrow"/>
+  <line x1="574" y1="136" x2="618" y2="136" class="arrow"/>
+  <path d="M574 142 Q 596 176 618 182" class="arrow"/>
+  <path d="M444 152 Q 444 214 618 190" class="arrow"/>
+  <text x="400" y="266" class="caption">状態の一覧と、移れる先の表を先に決める</text>
+</svg>

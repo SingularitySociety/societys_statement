@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" width="760" height="280" role="img" aria-labelledby="t d">
+  <title id="t">その時点の値段を写して残す</title>
+  <desc id="d">左はカットの値段を 3300 円から 3850 円に上げたら、去年の予約の金額まで 3850 円に変わってしまう。右は予約の中に「カット 3300 円」と写してあり、値上げしても去年の予約は 3300 円のまま残る。</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif; font-size: 13px; fill: #222; }
+    .bad { fill: #b42318; font-weight: bold; font-size: 15px; }
+    .good { fill: #067647; font-weight: bold; font-size: 15px; }
+    .screen { fill: #fff; stroke: #9a9a9a; }
+    .caption { font-size: 13px; fill: #444; }
+    .h { font-weight: bold; }
+    .thing { fill: #eef2f8; stroke: #5b7db8; }
+    .event { fill: #fff6e5; stroke: #d9a440; }
+    .old { fill: #999; text-decoration: line-through; }
+    .up { fill: #b42318; font-weight: bold; }
+    .keep { fill: #067647; font-weight: bold; }
+    .link { stroke: #5b7db8; stroke-width: 1.5; stroke-dasharray: 5 4; fill: none; marker-end: url(#a); }
+  </style>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5b7db8"/></marker></defs>
+  <rect width="760" height="280" fill="#fff"/>
+
+  <text x="20" y="22" class="bad">避けたい例</text>
+  <rect x="20" y="34" width="340" height="210" rx="8" class="screen"/>
+  <rect x="200" y="56" width="140" height="64" rx="8" class="thing"/>
+  <text x="212" y="78" class="h">メニュー カット</text>
+  <text x="212" y="104" class="old">3300円</text><text x="268" y="104" class="up">→ 3850円</text>
+  <rect x="40" y="140" width="150" height="80" rx="8" class="event"/>
+  <text x="52" y="162" class="h">去年12月の予約</text>
+  <text x="52" y="184">menuId: m_cut</text>
+  <text x="52" y="206">売上: </text><text x="92" y="206" class="up">3850円 ?</text>
+  <path d="M190 170 Q 240 150 250 122" class="link"/>
+  <text x="40" y="238" style="font-size:12px; fill:#b42318">値上げした日に、過去の売上が増えた</text>
+  <text x="20" y="266" class="caption">今の値段から計算すると、過去まで書き換わる</text>
+
+  <text x="400" y="22" class="good">改善例</text>
+  <rect x="400" y="34" width="340" height="210" rx="8" class="screen"/>
+  <rect x="580" y="56" width="140" height="64" rx="8" class="thing"/>
+  <text x="592" y="78" class="h">メニュー カット</text>
+  <text x="592" y="104">今の値段 3850円</text>
+  <rect x="420" y="140" width="170" height="80" rx="8" class="event"/>
+  <text x="432" y="162" class="h">去年12月の予約</text>
+  <text x="432" y="184">menuId: m_cut</text>
+  <text x="432" y="206">そのときの値段 </text><text x="534" y="206" class="keep">3300円</text>
+  <path d="M590 168 Q 630 150 640 122" class="link"/>
+  <text x="400" y="266" class="caption">予約した時点の値段を予約に写す。ID はつながりに使う</text>
+</svg>

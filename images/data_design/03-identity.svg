@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" width="760" height="280" role="img" aria-labelledby="t d">
+  <title id="t">名前ではなく ID で見分ける</title>
+  <desc id="d">左は予約に「山田 花子」と名前だけが書かれ、同じ名前の会員が二人いてどちらにつながるか分からない。右は予約に c_001 と ID が書かれ、二人の山田さんのうち一人にだけ線がつながる。</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif; font-size: 13px; fill: #222; }
+    .bad { fill: #b42318; font-weight: bold; font-size: 15px; }
+    .good { fill: #067647; font-weight: bold; font-size: 15px; }
+    .screen { fill: #fff; stroke: #9a9a9a; }
+    .caption { font-size: 13px; fill: #444; }
+    .h { font-weight: bold; }
+    .thing { fill: #eef2f8; stroke: #5b7db8; }
+    .event { fill: #fff6e5; stroke: #d9a440; }
+    .q { fill: #b42318; font-weight: bold; font-size: 20px; }
+    .maybe { stroke: #b42318; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .link { stroke: #067647; stroke-width: 2; marker-end: url(#a); }
+  </style>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#067647"/></marker></defs>
+  <rect width="760" height="280" fill="#fff"/>
+
+  <text x="20" y="22" class="bad">避けたい例</text>
+  <rect x="20" y="34" width="340" height="210" rx="8" class="screen"/>
+  <rect x="40" y="110" width="120" height="56" rx="8" class="event"/>
+  <text x="52" y="132" class="h">予約 r_0001</text><text x="52" y="152">会員: 山田 花子</text>
+  <rect x="220" y="60" width="120" height="56" rx="8" class="thing"/>
+  <text x="232" y="82">山田 花子</text><text x="232" y="102">090-1111-…</text>
+  <rect x="220" y="160" width="120" height="56" rx="8" class="thing"/>
+  <text x="232" y="182">山田 花子</text><text x="232" y="202">070-5555-…</text>
+  <line x1="160" y1="130" x2="218" y2="92" class="maybe"/>
+  <line x1="160" y1="146" x2="218" y2="186" class="maybe"/>
+  <text x="182" y="146" class="q">?</text>
+  <text x="20" y="266" class="caption">名前で指すと、同姓同名のどちらか分からない</text>
+
+  <text x="400" y="22" class="good">改善例</text>
+  <rect x="400" y="34" width="340" height="210" rx="8" class="screen"/>
+  <rect x="416" y="110" width="150" height="56" rx="8" class="event"/>
+  <text x="428" y="132" class="h">予約 r_0001</text><text x="428" y="152">customerId: c_001</text>
+  <rect x="606" y="60" width="116" height="56" rx="8" class="thing"/>
+  <text x="612" y="82" class="h">c_001</text><text x="612" y="102">山田 花子</text>
+  <rect x="606" y="160" width="116" height="56" rx="8" class="thing"/>
+  <text x="612" y="182" class="h">c_003</text><text x="612" y="202">山田 花子</text>
+  <line x1="566" y1="130" x2="604" y2="96" class="link"/>
+  <text x="400" y="266" class="caption">変わらない ID で指せば、一人に決まる</text>
+</svg>

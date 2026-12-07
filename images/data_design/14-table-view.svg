@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" width="760" height="280" role="img" aria-labelledby="t d">
+  <title id="t">中身は表にして見る</title>
+  <desc id="d">左は一行に詰まった JSON から、予約の状態を目で探している。右は予約・会員・開始・状態・メニュー・値段の列の表になっていて、開始が空の行と、会員が「不明」の行が赤く目立っている。</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif; font-size: 13px; fill: #222; }
+    .bad { fill: #b42318; font-weight: bold; font-size: 15px; }
+    .good { fill: #067647; font-weight: bold; font-size: 15px; }
+    .screen { fill: #fff; stroke: #9a9a9a; }
+    .caption { font-size: 13px; fill: #444; }
+    .raw { font-family: Menlo, Consolas, monospace; font-size: 10px; fill: #555; }
+    .hl { fill: #fff2a8; }
+    .th { fill: #eef2f8; stroke: #c8d2e3; }
+    .td { fill: #fff; stroke: #e2e2e2; }
+    .tdbad { fill: #fde8e7; stroke: #e5a29d; }
+    .t { font-size: 11px; }
+    .tb { font-size: 11px; font-weight: bold; }
+    .ng { font-size: 11px; fill: #b42318; font-weight: bold; }
+    .eye { fill: none; stroke: #b42318; stroke-width: 2; }
+  </style>
+  <rect width="760" height="280" fill="#fff"/>
+
+  <text x="20" y="22" class="bad">避けたい例</text>
+  <rect x="20" y="34" width="340" height="210" rx="8" class="screen"/>
+  <rect x="140" y="77" width="66" height="10" class="hl"/>
+  <text x="32" y="60" class="raw">[{"id":"r_0001","customerId":"c_001","staffId":</text>
+  <text x="32" y="74" class="raw">"s_01","startAt":"2026-12-10T10:00:00+09:00",</text>
+  <text x="32" y="86" class="raw">"status":"visited","items":[{"menuId":"m_cut",</text>
+  <text x="32" y="98" class="raw">"name":"カット","price":3300}]},{"id":"r_0002",</text>
+  <text x="32" y="110" class="raw">"customerId":"c_002","staffId":"s_02","startAt":</text>
+  <text x="32" y="122" class="raw">"2026-12-10T11:00:00+09:00","status":"confirmed",</text>
+  <text x="32" y="134" class="raw">"items":[{"menuId":"m_cut","name":"カット","price":</text>
+  <text x="32" y="146" class="raw">3300},{"menuId":"m_color","name":"カラー","price":</text>
+  <text x="32" y="158" class="raw">5500}]},{"id":"r_0003","customerId":"c_009", ...</text>
+  <ellipse cx="300" cy="200" rx="22" ry="14" class="eye"/><circle cx="300" cy="200" r="5" fill="#b42318"/>
+  <text x="40" y="206" style="font-size:12px; fill:#b42318">どれが確定？ 日時のない予約は？</text>
+  <text x="20" y="266" class="caption">JSON の文字のまま、目で追って探す</text>
+
+  <text x="400" y="22" class="good">改善例</text>
+  <rect x="400" y="34" width="340" height="210" rx="8" class="screen"/>
+  <rect x="410" y="48" width="320" height="24" class="th"/>
+  <text x="416" y="64" class="tb">予約</text><text x="466" y="64" class="tb">会員</text><text x="530" y="64" class="tb">開始</text><text x="606" y="64" class="tb">状態</text><text x="672" y="64" class="tb">値段</text>
+  <rect x="410" y="72" width="320" height="26" class="td"/>
+  <text x="416" y="89" class="t">r_0001</text><text x="466" y="89" class="t">山田 花子</text><text x="530" y="89" class="t">12/10 10:00</text><text x="606" y="89" class="t">来店済み</text><text x="672" y="89" class="t">3300</text>
+  <rect x="410" y="98" width="320" height="26" class="td"/>
+  <text x="416" y="115" class="t">r_0002</text><text x="466" y="115" class="t">佐藤 太郎</text><text x="530" y="115" class="t">12/10 11:00</text><text x="606" y="115" class="t">確定</text><text x="672" y="115" class="t">8800</text>
+  <rect x="410" y="124" width="320" height="26" class="tdbad"/>
+  <text x="416" y="141" class="t">r_0003</text><text x="466" y="141" class="ng">（不明）</text><text x="530" y="141" class="t">12/11 14:00</text><text x="606" y="141" class="t">確定</text><text x="672" y="141" class="t">3300</text>
+  <rect x="410" y="150" width="320" height="26" class="tdbad"/>
+  <text x="416" y="167" class="t">r_0005</text><text x="466" y="167" class="t">山田 花子</text><text x="530" y="167" class="ng">（空）</text><text x="606" y="167" class="t">キャンセル</text><text x="672" y="167" class="t">5500</text>
+  <text x="410" y="200" style="font-size:12px; fill:#067647">並べ替え・絞り込みは表計算でいつもどおり</text>
+  <text x="410" y="220" style="font-size:12px; fill:#067647">おかしな行が目に入る</text>
+  <text x="400" y="266" class="caption">見たい項目だけを表にし、名前も引いて並べる</text>
+</svg>

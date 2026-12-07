@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" width="760" height="280" role="img" aria-labelledby="t d">
+  <title id="t">記録に「誰の」を書いておく</title>
+  <desc id="d">左は予約の記録に持ち主の欄がなく、お客さんの画面に他人の予約まで並んでいる。右は予約に customerId と createdBy があり、お客さんには自分の予約だけが見えている。</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif; font-size: 13px; fill: #222; }
+    .bad { fill: #b42318; font-weight: bold; font-size: 15px; }
+    .good { fill: #067647; font-weight: bold; font-size: 15px; }
+    .screen { fill: #fff; stroke: #9a9a9a; }
+    .phone { fill: #fff; stroke: #555; stroke-width: 1.5; }
+    .caption { font-size: 13px; fill: #444; }
+    .h { font-weight: bold; }
+    .row { fill: #f7f7f7; stroke: #ddd; }
+    .other { fill: #fde8e7; stroke: #e5a29d; }
+    .mine { fill: #e8f5ee; stroke: #5aa47a; }
+    .warn { fill: #b42318; font-size: 12px; }
+    .tag { fill: #5b7db8; font-size: 11px; }
+  </style>
+  <rect width="760" height="280" fill="#fff"/>
+
+  <text x="20" y="22" class="bad">避けたい例</text>
+  <rect x="20" y="34" width="340" height="210" rx="8" class="screen"/>
+  <rect x="100" y="46" width="180" height="186" rx="16" class="phone"/>
+  <text x="116" y="72" class="h">佐藤さんの画面</text>
+  <text x="116" y="92" style="font-size:12px">予約一覧</text>
+  <rect x="112" y="102" width="156" height="30" rx="4" class="mine"/><text x="120" y="122">12/10 佐藤 太郎</text>
+  <rect x="112" y="138" width="156" height="30" rx="4" class="other"/><text x="120" y="158">12/10 山田 花子</text>
+  <rect x="112" y="174" width="156" height="30" rx="4" class="other"/><text x="120" y="194">12/11 鈴木 一郎</text>
+  <text x="116" y="222" class="warn">他人の予約まで見える</text>
+  <text x="20" y="266" class="caption">記録に「誰の」がなく、全員が全員のデータを見る</text>
+
+  <text x="400" y="22" class="good">改善例</text>
+  <rect x="400" y="34" width="340" height="210" rx="8" class="screen"/>
+  <rect x="416" y="56" width="150" height="110" rx="8" class="row"/>
+  <text x="428" y="78" class="h">予約 r_0002</text>
+  <text x="428" y="100" class="tag">customerId: c_002</text>
+  <text x="428" y="118" class="tag">createdBy: c_002</text>
+  <text x="428" y="136" class="tag">shopId: shop_01</text>
+  <text x="428" y="154" class="tag">createdAt: 12/01 09:12</text>
+  <rect x="584" y="46" width="140" height="186" rx="16" class="phone"/>
+  <text x="598" y="72" class="h">佐藤さんの画面</text>
+  <text x="598" y="92" style="font-size:12px">予約一覧</text>
+  <rect x="594" y="102" width="120" height="30" rx="4" class="mine"/><text x="602" y="122">12/10 カット</text>
+  <text x="598" y="160" style="font-size:12px; fill:#067647">自分の予約だけ</text>
+  <text x="400" y="266" class="caption">持ち主の欄を最初から書き、それで見せ分ける</text>
+</svg>

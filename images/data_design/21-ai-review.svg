@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" width="760" height="280" role="img" aria-labelledby="t d">
+  <title id="t">決めたことを渡し、データの側で確かめる</title>
+  <desc id="d">左は AI に口で頼み、AI が画面ごとに date と reservedAt、小数の値段、時差のない日時を書き、データの形の書面は古いままになっている。右は指示書が docs/data-model.md を指し、AI の変更を受け取ると、形の差分、移行、点検の三つを確かめてから取り込んでいる。</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif; font-size: 13px; fill: #222; }
+    .bad { fill: #b42318; font-weight: bold; font-size: 15px; }
+    .good { fill: #067647; font-weight: bold; font-size: 15px; }
+    .screen { fill: #fff; stroke: #9a9a9a; }
+    .caption { font-size: 13px; fill: #444; }
+    .h { font-weight: bold; }
+    .who { fill: #f4f4f4; stroke: #888; }
+    .doc { fill: #eef2f8; stroke: #5b7db8; }
+    .file { fill: #fffbe6; stroke: #c9a227; }
+    .okbox { fill: #e8f5ee; stroke: #5aa47a; }
+    .code { font-family: Menlo, Consolas, monospace; font-size: 11px; }
+    .ng { fill: #b42318; }
+    .ok { fill: #067647; }
+    .small { font-size: 12px; }
+    .arrow { stroke: #555; stroke-width: 1.4; fill: none; marker-end: url(#a); }
+  </style>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#555"/></marker></defs>
+  <rect width="760" height="280" fill="#fff"/>
+
+  <text x="20" y="22" class="bad">避けたい例</text>
+  <rect x="20" y="34" width="340" height="210" rx="8" class="screen"/>
+  <rect x="36" y="52" width="90" height="44" rx="6" class="who"/><text x="48" y="72" class="small h">あなた</text><text x="48" y="88" class="small">口で頼む</text>
+  <rect x="36" y="140" width="90" height="44" rx="6" class="who"/><text x="48" y="166" class="small h">AI</text>
+  <line x1="81" y1="96" x2="81" y2="138" class="arrow"/>
+  <rect x="146" y="52" width="200" height="104" rx="4" class="file"/>
+  <text x="156" y="72" class="small h">data/reservations.json</text>
+  <text x="156" y="94" class="code ng" style="font-size:10px">"date": …</text>
+  <text x="156" y="112" class="code ng" style="font-size:10px">"reservedAt": …</text>
+  <text x="156" y="130" class="code ng" style="font-size:10px">"total": 3630.0000000000005</text>
+  <text x="156" y="148" class="code ng" style="font-size:10px">"startAt": "2026-12-10 10:00"</text>
+  <line x1="126" y1="160" x2="144" y2="140" class="arrow"/>
+  <rect x="146" y="172" width="200" height="44" rx="4" class="doc"/>
+  <text x="156" y="192" class="code">docs/data-model.md</text>
+  <text x="156" y="208" class="small ng">古いまま</text>
+  <text x="20" y="266" class="caption">決めたことが渡らず、AI がその場で決める</text>
+
+  <text x="400" y="22" class="good">改善例</text>
+  <rect x="400" y="34" width="340" height="210" rx="8" class="screen"/>
+  <rect x="414" y="52" width="100" height="44" rx="6" class="doc"/><text x="424" y="72" class="code">CLAUDE.md</text><text x="424" y="88" class="small">データの節</text>
+  <rect x="414" y="140" width="100" height="44" rx="6" class="doc"/><text x="424" y="160" class="code">docs/</text><text x="424" y="176" class="code">data-model.md</text>
+  <line x1="464" y1="96" x2="464" y2="138" class="arrow"/>
+  <text x="472" y="122" class="small">指す</text>
+  <rect x="540" y="52" width="186" height="164" rx="6" class="okbox"/>
+  <text x="552" y="74" class="small h">AI の変更を受け取るとき</text>
+  <text x="552" y="102" class="small">☑ 形の差分は意図どおり</text>
+  <text x="552" y="128" class="small">☑ 古いデータの移行がある</text>
+  <text x="552" y="154" class="small">☑ 点検は問題なし</text>
+  <text x="552" y="190" class="small ok">→ 取り込む</text>
+  <text x="400" y="266" class="caption">指示書で渡し、データの側で確かめる</text>
+</svg>

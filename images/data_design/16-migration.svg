@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" width="760" height="280" role="img" aria-labelledby="t d">
+  <title id="t">形を変えるときは、古いデータも移す</title>
+  <desc id="d">左はコードだけが phones に変わり、古い会員の記録は phone のままで、画面に電話番号が出なくなっている。右は「バックアップ → 点検 → 移行 → 点検」の四つの段を順に進み、全員の記録が phones にそろっている。</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif; font-size: 13px; fill: #222; }
+    .bad { fill: #b42318; font-weight: bold; font-size: 15px; }
+    .good { fill: #067647; font-weight: bold; font-size: 15px; }
+    .screen { fill: #fff; stroke: #9a9a9a; }
+    .caption { font-size: 13px; fill: #444; }
+    .h { font-weight: bold; }
+    .code { font-family: Menlo, Consolas, monospace; font-size: 11px; }
+    .rec { fill: #eef2f8; stroke: #5b7db8; }
+    .old { fill: #fde8e7; stroke: #e5a29d; }
+    .step { fill: #e8f5ee; stroke: #5aa47a; }
+    .ng { fill: #b42318; }
+    .ok { fill: #067647; }
+    .arrow { stroke: #5aa47a; stroke-width: 1.5; fill: none; marker-end: url(#a); }
+  </style>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5aa47a"/></marker></defs>
+  <rect width="760" height="280" fill="#fff"/>
+
+  <text x="20" y="22" class="bad">避けたい例</text>
+  <rect x="20" y="34" width="340" height="210" rx="8" class="screen"/>
+  <rect x="40" y="50" width="300" height="34" rx="6" class="rec"/>
+  <text x="52" y="72" class="h">新しいコード</text><text x="160" y="72" class="code">phones を読む</text>
+  <rect x="40" y="96" width="300" height="34" rx="6" class="old"/>
+  <text x="52" y="118">山田（前から）</text><text x="160" y="118" class="code ng">"phone": "090-…"</text>
+  <rect x="40" y="138" width="300" height="34" rx="6" class="rec"/>
+  <text x="52" y="160">佐藤（あとから）</text><text x="160" y="160" class="code">"phones": [ … ]</text>
+  <text x="40" y="200" style="font-size:12px; fill:#b42318">山田さんの電話番号が画面に出ない</text>
+  <text x="40" y="220" style="font-size:12px; fill:#b42318">エラーも出ず、二つの形が静かに混ざる</text>
+  <text x="20" y="266" class="caption">コードだけ変えて、たまったデータを直さない</text>
+
+  <text x="400" y="22" class="good">改善例</text>
+  <rect x="400" y="34" width="340" height="210" rx="8" class="screen"/>
+  <rect x="414" y="60" width="70" height="40" rx="6" class="step"/><text x="449" y="78" text-anchor="middle" style="font-size:12px">バック</text><text x="449" y="94" text-anchor="middle" style="font-size:12px">アップ</text>
+  <rect x="496" y="60" width="70" height="40" rx="6" class="step"/><text x="531" y="85" text-anchor="middle" style="font-size:12px">点検</text>
+  <rect x="578" y="60" width="70" height="40" rx="6" class="step"/><text x="613" y="85" text-anchor="middle" style="font-size:12px">移行</text>
+  <rect x="660" y="60" width="64" height="40" rx="6" class="step"/><text x="692" y="85" text-anchor="middle" style="font-size:12px">点検</text>
+  <line x1="484" y1="80" x2="494" y2="80" class="arrow"/>
+  <line x1="566" y1="80" x2="576" y2="80" class="arrow"/>
+  <line x1="648" y1="80" x2="658" y2="80" class="arrow"/>
+  <rect x="420" y="124" width="300" height="34" rx="6" class="rec"/>
+  <text x="432" y="146">山田（前から）</text><text x="540" y="146" class="code ok">"phones": [ … ]</text>
+  <rect x="420" y="166" width="300" height="34" rx="6" class="rec"/>
+  <text x="432" y="188">佐藤（あとから）</text><text x="540" y="188" class="code ok">"phones": [ … ]</text>
+  <text x="420" y="224" style="font-size:12px; fill:#067647">件数は前と同じ。全員が新しい形</text>
+  <text x="400" y="266" class="caption">一枚を直し、記録を残し、移行の前後で点検する</text>
+</svg>

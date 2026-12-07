@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" width="760" height="280" role="img" aria-labelledby="t d">
+  <title id="t">別のファイルに書いてから置き換える</title>
+  <desc id="d">左は予約の JSON を書いている途中で電源が落ち、最後の閉じかっこがないまま残って、全部が読めなくなっている。右はまず reservations.json.tmp に最後まで書き、書き終えてから名前を変えて置き換えるので、途中で止まっても元のファイルは無事。</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif; font-size: 13px; fill: #222; }
+    .bad { fill: #b42318; font-weight: bold; font-size: 15px; }
+    .good { fill: #067647; font-weight: bold; font-size: 15px; }
+    .screen { fill: #fff; stroke: #9a9a9a; }
+    .caption { font-size: 13px; fill: #444; }
+    .h { font-weight: bold; }
+    .file { fill: #fffbe6; stroke: #c9a227; stroke-width: 1.5; }
+    .broken { fill: #fde8e7; stroke: #b42318; stroke-width: 1.5; }
+    .tmp { fill: #f4f4f4; stroke: #888; stroke-dasharray: 5 4; }
+    .code { font-family: Menlo, Consolas, monospace; font-size: 11px; }
+    .ng { fill: #b42318; }
+    .ok { fill: #067647; }
+    .arrow { stroke: #555; stroke-width: 1.5; fill: none; marker-end: url(#a); }
+    .small { font-size: 12px; }
+  </style>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#555"/></marker></defs>
+  <rect width="760" height="280" fill="#fff"/>
+
+  <text x="20" y="22" class="bad">避けたい例</text>
+  <rect x="20" y="34" width="340" height="210" rx="8" class="screen"/>
+  <rect x="44" y="52" width="170" height="150" rx="4" class="broken"/>
+  <text x="56" y="74" class="h">reservations.json</text>
+  <text x="56" y="98" class="code">[</text>
+  <text x="56" y="116" class="code">  {"id":"r_0001",…},</text>
+  <text x="56" y="134" class="code">  {"id":"r_0002",…},</text>
+  <text x="56" y="152" class="code">  {"id":"r_00</text>
+  <text x="56" y="178" class="code ng">（ここで電源が落ちた）</text>
+  <text x="232" y="110" class="small ng">最後の ] がない</text>
+  <text x="232" y="130" class="small ng">→ 全部が読めない</text>
+  <text x="44" y="226" class="small ng">Unterminated string in JSON …</text>
+  <text x="20" y="266" class="caption">元のファイルに直接書き、途中で止まって壊れる</text>
+
+  <text x="400" y="22" class="good">改善例</text>
+  <rect x="400" y="34" width="340" height="210" rx="8" class="screen"/>
+  <text x="416" y="60" class="small">① 一時ファイルに最後まで書く</text>
+  <rect x="416" y="70" width="190" height="40" rx="4" class="tmp"/><text x="428" y="95" class="code">reservations.json.tmp</text>
+  <text x="416" y="138" class="small">② 名前を変えて置き換える</text>
+  <rect x="416" y="148" width="190" height="40" rx="4" class="file"/><text x="428" y="173" class="code">reservations.json</text>
+  <line x1="586" y1="110" x2="586" y2="146" class="arrow"/>
+  <text x="620" y="94" class="small ok">途中で止まっても</text>
+  <text x="620" y="112" class="small ok">元のファイルは無事</text>
+  <text x="416" y="222" class="small ok">名前の変更は「全部か、何もなし」</text>
+  <text x="400" y="266" class="caption">別のファイルに全部書いてから、置き換える</text>
+</svg>

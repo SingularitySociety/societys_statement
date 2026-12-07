@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" width="760" height="280" role="img" aria-labelledby="t d">
+  <title id="t">中身は機械に点検させる</title>
+  <desc id="d">左は予約の一覧を虫眼鏡で一件ずつ見ていて、参照切れや抜けを見落としている。右は「点検」の仕組みが件数・抜け・決めた値・参照切れ・重複の五つを順に確かめ、問題を一覧にして出している。</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif; font-size: 13px; fill: #222; }
+    .bad { fill: #b42318; font-weight: bold; font-size: 15px; }
+    .good { fill: #067647; font-weight: bold; font-size: 15px; }
+    .screen { fill: #fff; stroke: #9a9a9a; }
+    .caption { font-size: 13px; fill: #444; }
+    .row { fill: #f7f7f7; stroke: #e0e0e0; }
+    .t { font-size: 11px; }
+    .lens { fill: rgba(255,255,255,0.4); stroke: #555; stroke-width: 3; }
+    .step { fill: #eef2f8; stroke: #5b7db8; }
+    .out { fill: #222; }
+    .outt { fill: #f5f5f5; font-family: Menlo, Consolas, monospace; font-size: 10px; }
+    .okt { fill: #7ee2a8; font-family: Menlo, Consolas, monospace; font-size: 10px; }
+    .ngt { fill: #ff9b93; font-family: Menlo, Consolas, monospace; font-size: 10px; }
+    .arrow { stroke: #5b7db8; stroke-width: 1.5; fill: none; marker-end: url(#a); }
+  </style>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5b7db8"/></marker></defs>
+  <rect width="760" height="280" fill="#fff"/>
+
+  <text x="20" y="22" class="bad">避けたい例</text>
+  <rect x="20" y="34" width="340" height="210" rx="8" class="screen"/>
+  <rect x="40" y="50" width="300" height="24" class="row"/><text x="48" y="66" class="t">r_0001  c_001  12/10 10:00  visited</text>
+  <rect x="40" y="78" width="300" height="24" class="row"/><text x="48" y="94" class="t">r_0002  c_002  12/10 11:00  confirmed</text>
+  <rect x="40" y="106" width="300" height="24" class="row"/><text x="48" y="122" class="t">r_0003  c_009  12/11 14:00  confirmed</text>
+  <rect x="40" y="134" width="300" height="24" class="row"/><text x="48" y="150" class="t">r_0004  c_003  12/11 14:00  Confirmed</text>
+  <rect x="40" y="162" width="300" height="24" class="row"/><text x="48" y="178" class="t">r_0005  c_001               cancelled</text>
+  <circle cx="110" cy="92" r="26" class="lens"/><line x1="128" y1="110" x2="150" y2="132" stroke="#555" stroke-width="5"/>
+  <text x="40" y="214" style="font-size:12px; fill:#b42318">c_009 はいる？ 空の日時は？ … 見落とす</text>
+  <text x="20" y="266" class="caption">何千件を目で見て、「ないもの」に気づけない</text>
+
+  <text x="400" y="22" class="good">改善例</text>
+  <rect x="400" y="34" width="340" height="210" rx="8" class="screen"/>
+  <rect x="414" y="48" width="96" height="26" rx="4" class="step"/><text x="424" y="66" class="t">1 件数</text>
+  <rect x="414" y="80" width="96" height="26" rx="4" class="step"/><text x="424" y="98" class="t">2 抜け</text>
+  <rect x="414" y="112" width="96" height="26" rx="4" class="step"/><text x="424" y="130" class="t">3 決めた値</text>
+  <rect x="414" y="144" width="96" height="26" rx="4" class="step"/><text x="424" y="162" class="t">4 参照切れ</text>
+  <rect x="414" y="176" width="96" height="26" rx="4" class="step"/><text x="424" y="194" class="t">5 重複</text>
+  <line x1="510" y1="125" x2="530" y2="125" class="arrow"/>
+  <rect x="532" y="56" width="196" height="146" rx="6" class="out"/>
+  <text x="540" y="76" class="okt">予約 5 件を点検</text>
+  <text x="540" y="96" class="ngt">r_0003: c_009 がいない</text>
+  <text x="540" y="114" class="ngt">r_0004: Confirmed は一覧外</text>
+  <text x="540" y="132" class="ngt">r_0004: 明細がない</text>
+  <text x="540" y="150" class="ngt">r_0005: 開始日時がない</text>
+  <text x="540" y="168" class="ngt">メール重複 c_002, c_004</text>
+  <text x="540" y="186" class="ngt">s_01 12/11 14:00 が重複</text>
+  <text x="400" y="266" class="caption">決まった問いを全部の記録に当て、問題を一覧にする</text>
+</svg>

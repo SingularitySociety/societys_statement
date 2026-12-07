@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" width="760" height="280" role="img" aria-labelledby="t d">
+  <title id="t">値の表し方を決める</title>
+  <desc id="d">左は値段が 3630.0000000000005、電話番号が先頭の 0 の消えた 9011112222、日時が「12/10 10:00」と、どれも崩れている記録。右は値段が 3630、電話番号が "090-1111-2222"、日時が "2026-12-10T10:00:00+09:00" と、整った記録。</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif; font-size: 13px; fill: #222; }
+    .bad { fill: #b42318; font-weight: bold; font-size: 15px; }
+    .good { fill: #067647; font-weight: bold; font-size: 15px; }
+    .screen { fill: #fff; stroke: #9a9a9a; }
+    .caption { font-size: 13px; fill: #444; }
+    .card { fill: #f7f7f7; stroke: #ccc; }
+    .code { font-family: Menlo, Consolas, monospace; font-size: 12px; }
+    .ng { fill: #b42318; }
+    .ok { fill: #067647; }
+    .note { font-size: 11px; fill: #666; }
+  </style>
+  <rect width="760" height="280" fill="#fff"/>
+
+  <text x="20" y="22" class="bad">避けたい例</text>
+  <rect x="20" y="34" width="340" height="210" rx="8" class="screen"/>
+  <rect x="36" y="50" width="308" height="178" rx="6" class="card"/>
+  <text x="48" y="74" class="code">{</text>
+  <text x="48" y="98" class="code">"price": </text><text x="128" y="98" class="code ng">3630.0000000000005,</text>
+  <text x="48" y="122" class="code">"phone": </text><text x="128" y="122" class="code ng">9011112222,</text>
+  <text x="48" y="146" class="code">"startAt":</text><text x="128" y="146" class="code ng">"12/10 10:00",</text>
+  <text x="48" y="170" class="code">"memo": </text><text x="128" y="170" class="code ng">""</text>
+  <text x="48" y="194" class="code">}</text>
+  <text x="48" y="216" class="note">小数のずれ・0 が消えた・どこの時刻？・空の意味は？</text>
+  <text x="20" y="266" class="caption">値の書き方を決めず、その場の都合で書く</text>
+
+  <text x="400" y="22" class="good">改善例</text>
+  <rect x="400" y="34" width="340" height="210" rx="8" class="screen"/>
+  <rect x="416" y="50" width="308" height="178" rx="6" class="card"/>
+  <text x="428" y="74" class="code">{</text>
+  <text x="428" y="98" class="code">"price": </text><text x="508" y="98" class="code ok">3630,</text>
+  <text x="428" y="122" class="code">"phone": </text><text x="508" y="122" class="code ok">"090-1111-2222",</text>
+  <text x="428" y="146" class="code">"startAt":</text><text x="508" y="146" class="code ok">"2026-12-10T10:00:00+09:00",</text>
+  <text x="428" y="170" class="code">"memo": </text><text x="508" y="170" class="code ok">null</text>
+  <text x="428" y="194" class="code">}</text>
+  <text x="428" y="216" class="note">円の整数・番号は文字・時刻に +09:00・「ない」は null</text>
+  <text x="400" y="266" class="caption">お金・番号・日時・空の書き方を決めて、一枚に書く</text>
+</svg>

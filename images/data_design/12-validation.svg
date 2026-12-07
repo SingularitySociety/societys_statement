@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" width="760" height="280" role="img" aria-labelledby="t d">
+  <title id="t">保存の関門を一か所に</title>
+  <desc id="d">左は予約画面・スマホ画面・取り込み・スクリプト・手での編集の五つの入口が、それぞれ直接 JSON ファイルに書き込み、ひとつの入口から崩れたデータが入っている。右は画面・取り込み・スクリプトの四つの入口が一つの「保存の関門」を通ってからファイルに書き込み、崩れたデータは関門で止まる。手での編集はあとから点検で確かめる。</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif; font-size: 13px; fill: #222; }
+    .bad { fill: #b42318; font-weight: bold; font-size: 15px; }
+    .good { fill: #067647; font-weight: bold; font-size: 15px; }
+    .screen { fill: #fff; stroke: #9a9a9a; }
+    .caption { font-size: 13px; fill: #444; }
+    .h { font-weight: bold; }
+    .door { fill: #eef2f8; stroke: #5b7db8; }
+    .file { fill: #fffbe6; stroke: #c9a227; stroke-width: 1.5; }
+    .gate { fill: #e8f5ee; stroke: #067647; stroke-width: 2; }
+    .arrow { stroke: #5b7db8; stroke-width: 1.5; fill: none; marker-end: url(#a); }
+    .badarrow { stroke: #b42318; stroke-width: 2; fill: none; marker-end: url(#b); }
+    .stop { fill: #b42318; font-weight: bold; }
+    .small { font-size: 12px; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5b7db8"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b42318"/></marker>
+  </defs>
+  <rect width="760" height="280" fill="#fff"/>
+
+  <text x="20" y="22" class="bad">避けたい例</text>
+  <rect x="20" y="34" width="340" height="210" rx="8" class="screen"/>
+  <rect x="36" y="48" width="132" height="28" rx="6" class="door"/><text x="46" y="67" class="small">予約画面（確認あり）</text>
+  <rect x="36" y="84" width="132" height="28" rx="6" class="door"/><text x="46" y="103" class="small">スマホ画面</text>
+  <rect x="36" y="120" width="132" height="28" rx="6" class="door"/><text x="46" y="139" class="small">取り込み</text>
+  <rect x="36" y="156" width="132" height="28" rx="6" class="door"/><text x="46" y="175" class="small">スクリプト</text>
+  <rect x="36" y="192" width="132" height="28" rx="6" class="door"/><text x="46" y="211" class="small">手で編集</text>
+  <rect x="244" y="104" width="96" height="60" rx="4" class="file"/><text x="258" y="130" class="h">予約の</text><text x="258" y="150" class="h">JSON</text>
+  <line x1="168" y1="62" x2="242" y2="112" class="arrow"/>
+  <line x1="168" y1="98" x2="242" y2="122" class="arrow"/>
+  <line x1="168" y1="134" x2="242" y2="134" class="arrow"/>
+  <line x1="168" y1="170" x2="242" y2="146" class="badarrow"/>
+  <line x1="168" y1="206" x2="242" y2="158" class="arrow"/>
+  <text x="196" y="200" class="small" style="fill:#b42318">"Confirmed"</text>
+  <text x="20" y="266" class="caption">入口ごとに確かめ方が違い、どこかから崩れたデータが入る</text>
+
+  <text x="400" y="22" class="good">改善例</text>
+  <rect x="400" y="34" width="340" height="210" rx="8" class="screen"/>
+  <rect x="416" y="48" width="96" height="28" rx="6" class="door"/><text x="426" y="67" class="small">予約画面</text>
+  <rect x="416" y="84" width="96" height="28" rx="6" class="door"/><text x="426" y="103" class="small">スマホ画面</text>
+  <rect x="416" y="120" width="96" height="28" rx="6" class="door"/><text x="426" y="139" class="small">取り込み</text>
+  <rect x="416" y="156" width="96" height="28" rx="6" class="door"/><text x="426" y="175" class="small">スクリプト</text>
+  <rect x="416" y="192" width="96" height="28" rx="6" class="door"/><text x="426" y="211" class="small">手で編集</text>
+  <rect x="548" y="84" width="72" height="100" rx="6" class="gate"/><text x="584" y="128" class="h" text-anchor="middle">保存の</text><text x="584" y="148" class="h" text-anchor="middle">関門</text>
+  <rect x="648" y="104" width="76" height="60" rx="4" class="file"/><text x="660" y="130" class="h">予約の</text><text x="660" y="150" class="h">JSON</text>
+  <line x1="512" y1="62" x2="546" y2="100" class="arrow"/>
+  <line x1="512" y1="98" x2="546" y2="116" class="arrow"/>
+  <line x1="512" y1="134" x2="546" y2="134" class="arrow"/>
+  <line x1="512" y1="170" x2="546" y2="152" class="arrow"/>
+  <path d="M512 206 Q 640 214 684 166" class="arrow" style="stroke-dasharray:5 4"/><text x="640" y="232" class="small" style="fill:#5b7db8">あとで点検</text>
+  <line x1="620" y1="134" x2="646" y2="134" class="arrow"/>
+  <text x="548" y="78" class="small stop">"Confirmed" は止める</text>
+  <text x="400" y="266" class="caption">入口は同じ関門を通る。手で直したら点検で確かめる</text>
+</svg>

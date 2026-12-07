@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" width="760" height="280" role="img" aria-labelledby="t d">
-  <title id="t">版の番号で、黙った上書きを止める</title>
-  <desc id="d">左は山田さんと佐藤さんが同じ空き枠を同時に読み、順に保存した結果、山田さんの予約が黙って上書きされて消えている。右は記録に版の番号があり、山田さんの保存で版が 3 から 4 に上がったため、版 3 を読んでいた佐藤さんの保存は止まり、「ほかの人が先に変えました」と表示されている。</desc>
+  <title id="t">保存を一つずつ行い、黙った上書きを止める</title>
+  <desc id="d">左は山田さんと佐藤さんが同じ空き枠を同時に読み、順に保存した結果、山田さんの予約が黙って上書きされて消えている。右は保存の関門が一つずつ順番に動き、山田さんの保存が終わってから佐藤さんの保存が始まり、読み直すと枠が埋まっているので止まり、「この時間は先に予約が入りました」と表示されている。</desc>
   <style>
     text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif; font-size: 13px; fill: #222; }
     .bad { fill: #b42318; font-weight: bold; font-size: 15px; }
@@ -37,15 +37,15 @@
 
   <text x="400" y="22" class="good">改善例</text>
   <rect x="400" y="34" width="340" height="210" rx="8" class="screen"/>
-  <rect x="414" y="50" width="126" height="44" rx="6" class="who"/><text x="424" y="70" class="small h">山田（版3を読む）</text><text x="424" y="86" class="small ok">保存 → 版4</text>
-  <rect x="414" y="150" width="126" height="44" rx="6" class="who"/><text x="424" y="170" class="small h">佐藤（版3を読む）</text><text x="424" y="186" class="small ng">保存 → 止める</text>
-  <rect x="570" y="88" width="154" height="66" rx="4" class="file"/>
-  <text x="580" y="110" class="small h">12/11 14:00 の枠</text>
-  <text x="580" y="130" class="code">c_001</text>
-  <text x="580" y="146" class="code">version: 3 → 4</text>
-  <line x1="540" y1="72" x2="568" y2="104" class="arrow"/>
-  <line x1="540" y1="172" x2="568" y2="140" class="arrow" style="stroke-dasharray:4 3"/>
-  <rect x="530" y="186" width="194" height="40" rx="6" class="okbox"/>
-  <text x="540" y="204" class="small">佐藤さんの画面:</text><text x="540" y="220" class="small">「ほかの人が先に変えました」</text>
-  <text x="400" y="266" class="caption">読んだあとに版が変わっていたら、保存しない</text>
+  <rect x="412" y="48" width="146" height="44" rx="6" class="who"/><text x="420" y="68" class="small h">山田</text><text x="420" y="84" class="small ok">① 読む・確かめる・書く</text>
+  <rect x="412" y="136" width="146" height="44" rx="6" class="who"/><text x="420" y="156" class="small h">佐藤（①のあと）</text><text x="420" y="172" class="small ng">② 読むと埋まっている</text>
+  <rect x="590" y="80" width="138" height="66" rx="4" class="file"/>
+  <text x="598" y="102" class="small h">12/11 14:00 の枠</text>
+  <text x="598" y="122" class="code">c_001</text>
+  <text x="598" y="138" class="small">関門で一つずつ</text>
+  <line x1="558" y1="70" x2="588" y2="96" class="arrow"/>
+  <line x1="558" y1="158" x2="588" y2="132" class="arrow" style="stroke-dasharray:4 3"/>
+  <rect x="500" y="190" width="228" height="44" rx="6" class="okbox"/>
+  <text x="510" y="208" class="small">佐藤さんの画面:</text><text x="510" y="226" class="small">「この時間は先に予約が入りました」</text>
+  <text x="400" y="266" class="caption">読んで、確かめて、書くまでを一つずつ行う</text>
 </svg>

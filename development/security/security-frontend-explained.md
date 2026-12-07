@@ -561,11 +561,13 @@ AIに画面を作らせるときは、次のような指示を最初に渡して
 - 削除・変更・送金は POST などで送り、CSRF トークンを付ける。
 - ログイン用の Cookie には HttpOnly / Secure / SameSite=Lax を付ける。
   ログインの合鍵を localStorage に置かない。
+  Cookie に uid などの利用者の番号や権限を入れて、それで利用者を判定しない。
 - 次のヘッダーを付ける：
   Content-Security-Policy（frame-ancestors 'none' を含む）、X-Content-Type-Options: nosniff、
   Referrer-Policy: strict-origin-when-cross-origin、Strict-Transport-Security。
 - ログイン後の戻り先は、自分のサイトの中の場所だけを許す。
 - 外部の script を読み込むときは integrity を付け、必要なものだけにする。
+- ほかのサイトを iframe で入れるときは sandbox を付け、postMessage は送り主（origin）を確かめてから受け取る。
 
 守れない箇所があれば、作る前に理由といっしょに教えてください。
 ```

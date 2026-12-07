@@ -1,7 +1,7 @@
 ---
 title: "内部不正系（インサイダー）の攻撃と対策"
 parent: "セキュリティ脅威マップ"
-grandparent: "開発の心得"
+grand_parent: "開発の心得"
 nav_order: 7
 ---
 

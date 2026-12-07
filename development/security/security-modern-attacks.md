@@ -1,7 +1,7 @@
 ---
 title: "付録：最近の手口と「組み合わせ型」攻撃"
 parent: "セキュリティ脅威マップ"
-grandparent: "開発の心得"
+grand_parent: "開発の心得"
 nav_order: 99
 ---
 

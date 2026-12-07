@@ -1,7 +1,7 @@
 ---
 title: "なりすまし・フィッシング系の攻撃と対策"
 parent: "セキュリティ脅威マップ"
-grandparent: "開発の心得"
+grand_parent: "開発の心得"
 nav_order: 10
 ---
 

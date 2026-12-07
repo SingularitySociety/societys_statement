@@ -17,7 +17,7 @@ nav_order: 13
 
 予約の JSON を開くと、こういう文字が何百行も続きます。
 
-```json
+```text
 [{"id":"r_0001","customerId":"c_001","staffId":"s_01","startAt":"2026-12-10T10:00:00+09:00","status":"visited","items":[{"menuId":"m_cut","name":"カット","price":3300}]},{"id":"r_0002","customerId":"c_002", ...
 ```
 

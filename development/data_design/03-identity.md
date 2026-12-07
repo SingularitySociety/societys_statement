@@ -25,8 +25,10 @@ nav_order: 3
 そこで、記録を作った瞬間に、意味を持たない番号を一つふります。これが ID です。
 
 ```json
-{ "id": "c_001", "name": "山田 花子", "email": "hanako@example.com" }
-{ "id": "c_003", "name": "山田 花子", "email": "yamada.h@example.com" }
+[
+  { "id": "c_001", "name": "山田 花子", "email": "hanako@example.com" },
+  { "id": "c_003", "name": "山田 花子", "email": "yamada.h@example.com" }
+]
 ```
 
 名前が同じでも、ID が違えば別の人です。名前やメールアドレスが変わっても、ID は変わらないので、過去の予約は同じ人のものとしてつながったままです。

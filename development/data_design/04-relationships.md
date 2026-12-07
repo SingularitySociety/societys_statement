@@ -76,11 +76,13 @@ JSON や Firestore では、1対多の「多」の側を、親の中に入れる
 多対多は、つながりそのものを一件ずつ記録する「対応表」を作ります。
 
 ```json
-"staffMenus": [
-  { "staffId": "s_01", "menuId": "m_cut" },
-  { "staffId": "s_01", "menuId": "m_color" },
-  { "staffId": "s_02", "menuId": "m_cut" }
-]
+{
+  "staffMenus": [
+    { "staffId": "s_01", "menuId": "m_cut" },
+    { "staffId": "s_01", "menuId": "m_color" },
+    { "staffId": "s_02", "menuId": "m_cut" }
+  ]
+}
 ```
 
 対応表には、つながりについての情報も書けます。「s_01 がカラーをすると 30 分長くかかる」なら、この行に書きます。スタッフにもメニューにも書けない情報の置き場所になります。

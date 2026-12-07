@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" role="img" aria-labelledby="t d">
+  <title id="t">XSS で起きること：見ただけ、入力しただけで被害に遭う</title>
+  <desc id="d">三つの場面を並べた図。場面1は掲示板で、仕掛けの入った書き込みを見た人の名前で同じ仕掛けが投稿され、次に見た人へ広がる。場面2は通販のレビューで、見た人の届け先が攻撃する人の住所に書き換えられ、見た人のカードで注文される。場面3はカードの入力画面で、登録はふつうに成功するが、同時に入力した番号が攻撃する人のサーバーへ送られる。</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif; font-size: 12px; fill: #222; }
+    .h { font-weight: bold; font-size: 14px; fill: #b42318; }
+    .caption { font-size: 13px; fill: #444; }
+    .screen { fill: #fff; stroke: #9a9a9a; }
+    .redbox { fill: #fdecea; stroke: #b42318; }
+    .redtext { fill: #b42318; font-weight: bold; }
+    .redarrow { stroke: #b42318; stroke-width: 1.8; fill: none; marker-end: url(#ahr); }
+  </style>
+  <defs>
+    <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b42318"/></marker>
+  </defs>
+  <rect width="760" height="330" fill="#fff"/>
+  <text x="12" y="26" class="h">場面1　掲示板</text>
+  <rect x="12" y="42" width="236" height="62" rx="6" class="screen"/>
+  <text x="22" y="68">仕掛けの入った書き込み</text>
+  <text x="22" y="88">を、佐藤さんが見る</text>
+  <path d="M130,106 L130,126" class="redarrow"/>
+  <rect x="12" y="130" width="236" height="62" rx="6" class="redbox"/>
+  <text x="22" y="156">佐藤さんの名前で、同じ</text>
+  <text x="22" y="176">仕掛けが投稿される</text>
+  <path d="M130,194 L130,214" class="redarrow"/>
+  <rect x="12" y="218" width="236" height="62" rx="6" class="redbox"/>
+  <text x="22" y="244" class="redtext">次に見た人も投稿する</text>
+  <text x="22" y="264" class="redtext">→ ねずみ算で広がる</text>
+  <text x="260" y="26" class="h">場面2　通販のレビュー</text>
+  <rect x="260" y="42" width="236" height="62" rx="6" class="screen"/>
+  <text x="270" y="68">仕掛けの入ったレビュー</text>
+  <text x="270" y="88">を、鈴木さんが見る</text>
+  <path d="M378,106 L378,126" class="redarrow"/>
+  <rect x="260" y="130" width="236" height="62" rx="6" class="redbox"/>
+  <text x="270" y="156">届け先が攻撃する人の</text>
+  <text x="270" y="176">住所に書き換えられる</text>
+  <path d="M378,194 L378,214" class="redarrow"/>
+  <rect x="260" y="218" width="236" height="62" rx="6" class="redbox"/>
+  <text x="270" y="244" class="redtext">鈴木さんのカードで注文</text>
+  <text x="270" y="264" class="redtext">→ 品物は攻撃する人へ</text>
+  <text x="508" y="26" class="h">場面3　カードの入力画面</text>
+  <rect x="508" y="42" width="236" height="62" rx="6" class="screen"/>
+  <text x="518" y="68">本物の画面に、高橋さん</text>
+  <text x="518" y="88">がカード番号を入れる</text>
+  <path d="M626,106 L626,126" class="redarrow"/>
+  <rect x="508" y="130" width="236" height="62" rx="6" class="redbox"/>
+  <text x="518" y="156">登録はふつうに成功する</text>
+  <text x="518" y="176">（何も起きていないように見える）</text>
+  <path d="M626,194 L626,214" class="redarrow"/>
+  <rect x="508" y="218" width="236" height="62" rx="6" class="redbox"/>
+  <text x="518" y="244" class="redtext">同時に、番号が攻撃する</text>
+  <text x="518" y="264" class="redtext">人のサーバーへ送られる</text>
+  <text x="12" y="312" class="caption">どれも、利用者はページを開いた・いつもどおり入力しただけ。仕掛けは本人の名前と入館証で動く</text>
+</svg>

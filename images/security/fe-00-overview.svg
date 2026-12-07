@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 262" width="760" height="262" role="img" aria-labelledby="t d">
+  <title id="t">表側のものは届いた時点で利用者の手の中にある</title>
+  <desc id="d">裏側のサーバーから画面の文書、見た目の指定、プログラムの三つが利用者のパソコンへ届き、ブラウザの中で組み立てられて動く。利用者はいつでも中身を見られ、書き換えられ、他人の仕掛けも動いてしまう。</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif; font-size: 13px; fill: #222; }
+    .bad { fill: #b42318; font-weight: bold; font-size: 15px; }
+    .good { fill: #067647; font-weight: bold; font-size: 15px; }
+    .screen { fill: #fff; stroke: #9a9a9a; }
+    .field { fill: #fff; stroke: #b0b0b0; }
+    .muted { fill: #6b6b6b; font-size: 12px; }
+    .btn { fill: #1f5fbf; }
+    .btntext { fill: #fff; font-weight: bold; }
+    .caption { font-size: 13px; fill: #444; }
+    .h { font-weight: bold; font-size: 15px; }
+    .small { font-size: 12px; }
+    .arrow { stroke: #555; stroke-width: 1.5; fill: none; marker-end: url(#ah); }
+    .redarrow { stroke: #b42318; stroke-width: 1.8; fill: none; marker-end: url(#ahr); }
+    .greenarrow { stroke: #067647; stroke-width: 1.8; fill: none; marker-end: url(#ahg); }
+    .redbox { fill: #fdecea; stroke: #b42318; }
+    .greenbox { fill: #e8f5ee; stroke: #067647; }
+    .redtext { fill: #b42318; font-weight: bold; }
+    .greentext { fill: #067647; font-weight: bold; }
+    .divider { stroke: #ddd; stroke-dasharray: 4 4; }
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker>
+    <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b42318"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#067647"/></marker>
+  </defs>
+  <rect width="760" height="262" fill="#fff"/>
+  <text x="20" y="24" class="h">表側のものは、届いた時点で利用者の手の中にある</text>
+  <rect x="20" y="44" width="230" height="170" rx="8" class="screen"/>
+  <text x="135" y="68" text-anchor="middle" class="h">裏側（サーバー）</text>
+  <rect x="36" y="84" width="198" height="30" rx="4" class="field"/>
+  <text x="46" y="104">画面の文書（HTML）</text>
+  <rect x="36" y="122" width="198" height="30" rx="4" class="field"/>
+  <text x="46" y="142">見た目の指定</text>
+  <rect x="36" y="160" width="198" height="30" rx="4" class="field"/>
+  <text x="46" y="180">プログラム（JavaScript）</text>
+
+  <path d="M258,129 L330,129" class="arrow"/>
+  <text x="294" y="120" text-anchor="middle" class="small">届ける</text>
+
+  <rect x="340" y="44" width="400" height="170" rx="8" class="screen"/>
+  <text x="540" y="68" text-anchor="middle" class="h">利用者のパソコン（ブラウザ）</text>
+  <rect x="356" y="84" width="170" height="106" rx="6" class="field"/>
+  <rect x="356" y="84" width="170" height="18" rx="6" fill="#e6e6e6"/>
+  <rect x="368" y="114" width="120" height="6" fill="#d5d5d5"/>
+  <rect x="368" y="128" width="90" height="6" fill="#d5d5d5"/>
+  <rect x="368" y="160" width="64" height="24" rx="4" class="btn"/>
+  <text x="400" y="176" text-anchor="middle" class="btntext small">注文</text>
+  <text x="441" y="209" text-anchor="middle" class="muted">組み立てて、手元で動かす</text>
+  <rect x="542" y="92" width="184" height="104" rx="6" class="redbox"/>
+  <text x="556" y="116" class="redtext">利用者はいつでも</text>
+  <text x="556" y="142">・中身を見られる</text>
+  <text x="556" y="164">・書き換えられる</text>
+  <text x="556" y="186">・他人の仕掛けも動く</text>
+  <text x="20" y="246" class="caption">表側の守りは「隠す」「確かめる」では足りない。判断と秘密は裏側に置く</text>
+</svg>

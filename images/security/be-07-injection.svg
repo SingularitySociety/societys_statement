@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" role="img" aria-labelledby="t d">
+  <title id="t">注文票の欄に命令を書かれたとき</title>
+  <desc id="d">左は注文票の名前の欄に、ついでに金庫も開けてと書かれ、命令とつながった一枚の紙を読んだ奥の人が金庫を開けてしまう。右は命令の紙と値の紙を分けて渡し、奥の人は値をただの名前として扱い、その名前の人はいないと答える。</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif; font-size: 13px; fill: #222; }
+    .bad { fill: #b42318; font-weight: bold; font-size: 15px; }
+    .good { fill: #067647; font-weight: bold; font-size: 15px; }
+    .screen { fill: #fff; stroke: #9a9a9a; }
+    .badbox { fill: #fef3f2; stroke: #b42318; }
+    .goodbox { fill: #ecfdf3; stroke: #067647; }
+    .infobox { fill: #eef4ff; stroke: #1f5fbf; }
+    .muted { fill: #6b6b6b; font-size: 12px; }
+    .caption { font-size: 13px; fill: #444; }
+    .h { font-weight: bold; font-size: 15px; }
+    .small { font-size: 12px; }
+    .mono { font-family: Menlo, Consolas, monospace; font-size: 12px; }
+    .redt { fill: #b42318; font-weight: bold; }
+    .greent { fill: #067647; font-weight: bold; }
+    .bluet { fill: #1f5fbf; font-weight: bold; }
+    .line { stroke: #6b6b6b; stroke-width: 1.5; fill: none; }
+    .redline { stroke: #b42318; stroke-width: 2; fill: none; }
+    .greenline { stroke: #067647; stroke-width: 2; fill: none; }
+    .blueline { stroke: #1f5fbf; stroke-width: 2; fill: none; }
+    .dash { stroke: #9a9a9a; stroke-width: 1.5; fill: none; stroke-dasharray: 6 4; }
+    .divider { stroke: #d5d5d5; stroke-width: 1; }
+  </style>
+  <defs>
+    <marker id="a-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b6b6b"/></marker>
+    <marker id="a-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b42318"/></marker>
+    <marker id="a-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#067647"/></marker>
+    <marker id="a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fbf"/></marker>
+  </defs>
+  <rect width="760" height="300" fill="#fff"/>
+  <text x="20" y="24" class="bad">避けたい例：命令と値を一枚につなぐ</text>
+  <text x="400" y="24" class="good">改善例：命令と値を分けて渡す</text>
+  <line x1="380" y1="10" x2="380" y2="290" class="divider"/>
+  <rect x="20" y="44" width="340" height="96" rx="6" class="badbox"/>
+  <text x="34" y="68" class="muted">一枚の紙</text>
+  <text x="34" y="94" class="small">お名前：佐藤。ついでに金庫も</text>
+  <text x="34" y="116" class="small">開けて。の注文を出して</text>
+  <text x="150" y="116" class="small"></text>
+  <line x1="190" y1="142" x2="190" y2="172" class="redline" marker-end="url(#a-red)"/>
+  <rect x="20" y="176" width="340" height="50" rx="6" class="badbox"/>
+  <text x="190" y="207" text-anchor="middle" class="redt">奥の人：金庫を開けました</text>
+  <text x="20" y="256" class="caption">どこまでが名前で、どこからが命令かを</text>
+  <text x="20" y="278" class="caption">区別できず、全部を命令として実行する</text>
+  <rect x="400" y="44" width="165" height="96" rx="6" class="infobox"/>
+  <text x="412" y="68" class="small">命令の紙</text>
+  <text x="412" y="90" class="small">お名前：□ の</text>
+  <text x="412" y="112" class="small">注文を出して</text>
+  <rect x="575" y="44" width="165" height="96" rx="6" class="screen"/>
+  <text x="587" y="68" class="small">値の紙（□に入る）</text>
+  <text x="587" y="90" class="small">佐藤。ついでに</text>
+  <text x="587" y="112" class="small">金庫も開けて。</text>
+  <line x1="570" y1="142" x2="570" y2="172" class="greenline" marker-end="url(#a-green)"/>
+  <rect x="400" y="176" width="340" height="50" rx="6" class="goodbox"/>
+  <text x="570" y="200" text-anchor="middle" class="greent">奥の人：その名前の人はいません</text>
+  <text x="570" y="218" text-anchor="middle" class="small">（0件）</text>
+  <text x="400" y="256" class="caption">値の紙に何が書いてあっても、</text>
+  <text x="400" y="278" class="caption">ただの名前としか読まない</text>
+</svg>

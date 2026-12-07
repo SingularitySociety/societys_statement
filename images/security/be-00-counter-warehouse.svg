@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" width="760" height="290" role="img" aria-labelledby="t d">
+  <title id="t">画面は窓口を通さないと倉庫に触れない</title>
+  <desc id="d">左に利用者の手元の画面、中央に裏側の窓口、右に倉庫。画面から窓口へ頼みごとが届き、窓口が倉庫から品物を出して返す。画面から倉庫への直接の線には×が付いている。</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif; font-size: 13px; fill: #222; }
+    .bad { fill: #b42318; font-weight: bold; font-size: 15px; }
+    .good { fill: #067647; font-weight: bold; font-size: 15px; }
+    .screen { fill: #fff; stroke: #9a9a9a; }
+    .badbox { fill: #fef3f2; stroke: #b42318; }
+    .goodbox { fill: #ecfdf3; stroke: #067647; }
+    .infobox { fill: #eef4ff; stroke: #1f5fbf; }
+    .muted { fill: #6b6b6b; font-size: 12px; }
+    .caption { font-size: 13px; fill: #444; }
+    .h { font-weight: bold; font-size: 15px; }
+    .small { font-size: 12px; }
+    .mono { font-family: Menlo, Consolas, monospace; font-size: 12px; }
+    .redt { fill: #b42318; font-weight: bold; }
+    .greent { fill: #067647; font-weight: bold; }
+    .bluet { fill: #1f5fbf; font-weight: bold; }
+    .line { stroke: #6b6b6b; stroke-width: 1.5; fill: none; }
+    .redline { stroke: #b42318; stroke-width: 2; fill: none; }
+    .greenline { stroke: #067647; stroke-width: 2; fill: none; }
+    .blueline { stroke: #1f5fbf; stroke-width: 2; fill: none; }
+    .dash { stroke: #9a9a9a; stroke-width: 1.5; fill: none; stroke-dasharray: 6 4; }
+    .divider { stroke: #d5d5d5; stroke-width: 1; }
+  </style>
+  <defs>
+    <marker id="a-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b6b6b"/></marker>
+    <marker id="a-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b42318"/></marker>
+    <marker id="a-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#067647"/></marker>
+    <marker id="a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fbf"/></marker>
+  </defs>
+  <rect width="760" height="290" fill="#fff"/>
+  <text x="20" y="26" class="h">表側</text>
+  <text x="290" y="26" class="h">裏側</text>
+  <rect x="280" y="12" width="460" height="200" rx="8" class="dash"/>
+  <rect x="20" y="50" width="190" height="120" rx="6" class="screen"/>
+  <text x="115" y="80" text-anchor="middle" class="h">画面</text>
+  <text x="115" y="102" text-anchor="middle" class="h">（利用者の手元）</text>
+  <text x="115" y="140" text-anchor="middle" class="muted">書き換えられる</text>
+  <rect x="300" y="50" width="180" height="120" rx="6" class="infobox"/>
+  <text x="390" y="80" text-anchor="middle" class="h">窓口</text>
+  <text x="390" y="102" text-anchor="middle" class="h">（API）</text>
+  <text x="390" y="140" text-anchor="middle" class="small">ここで毎回確かめる</text>
+  <rect x="560" y="50" width="160" height="120" rx="6" class="screen"/>
+  <text x="640" y="80" text-anchor="middle" class="h">倉庫</text>
+  <text x="640" y="102" text-anchor="middle" class="h">（データベース）</text>
+  <text x="640" y="140" text-anchor="middle" class="muted">会員・注文・在庫</text>
+  <line x1="212" y1="95" x2="296" y2="95" class="blueline" marker-end="url(#a-blue)"/>
+  <text x="254" y="88" text-anchor="middle" class="small">頼みごと</text>
+  <line x1="296" y1="125" x2="214" y2="125" class="line" marker-end="url(#a-gray)"/>
+  <text x="254" y="142" text-anchor="middle" class="small">答え</text>
+  <line x1="482" y1="110" x2="556" y2="110" class="line" marker-end="url(#a-gray)"/>
+  <path d="M115,172 C115,232 640,232 640,174" class="dash"/>
+  <text x="380" y="248" text-anchor="middle" class="redt">× 画面から倉庫へは直接届かない</text>
+  <text x="20" y="278" class="caption">利用者は画面だけでなく、窓口へ直接頼みごとを送ることもできる</text>
+</svg>

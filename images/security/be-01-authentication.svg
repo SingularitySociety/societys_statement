@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" role="img" aria-labelledby="t d">
+  <title id="t">認証の受付：合言葉のしまい方と、試せる回数</title>
+  <desc id="d">左は名簿にパスワードがそのまま書かれ、100回目の失敗でも受け付ける受付。右は名簿に元に戻せない形がしまわれ、5回失敗すると15分待たされ、スマホに届く数字でもう一度確かめる受付。</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif; font-size: 13px; fill: #222; }
+    .bad { fill: #b42318; font-weight: bold; font-size: 15px; }
+    .good { fill: #067647; font-weight: bold; font-size: 15px; }
+    .screen { fill: #fff; stroke: #9a9a9a; }
+    .badbox { fill: #fef3f2; stroke: #b42318; }
+    .goodbox { fill: #ecfdf3; stroke: #067647; }
+    .infobox { fill: #eef4ff; stroke: #1f5fbf; }
+    .muted { fill: #6b6b6b; font-size: 12px; }
+    .caption { font-size: 13px; fill: #444; }
+    .h { font-weight: bold; font-size: 15px; }
+    .small { font-size: 12px; }
+    .mono { font-family: Menlo, Consolas, monospace; font-size: 12px; }
+    .redt { fill: #b42318; font-weight: bold; }
+    .greent { fill: #067647; font-weight: bold; }
+    .bluet { fill: #1f5fbf; font-weight: bold; }
+    .line { stroke: #6b6b6b; stroke-width: 1.5; fill: none; }
+    .redline { stroke: #b42318; stroke-width: 2; fill: none; }
+    .greenline { stroke: #067647; stroke-width: 2; fill: none; }
+    .blueline { stroke: #1f5fbf; stroke-width: 2; fill: none; }
+    .dash { stroke: #9a9a9a; stroke-width: 1.5; fill: none; stroke-dasharray: 6 4; }
+    .divider { stroke: #d5d5d5; stroke-width: 1; }
+  </style>
+  <defs>
+    <marker id="a-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b6b6b"/></marker>
+    <marker id="a-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b42318"/></marker>
+    <marker id="a-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#067647"/></marker>
+    <marker id="a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fbf"/></marker>
+  </defs>
+  <rect width="760" height="300" fill="#fff"/>
+  <text x="20" y="24" class="bad">避けたい例</text>
+  <text x="400" y="24" class="good">改善例</text>
+  <line x1="380" y1="10" x2="380" y2="290" class="divider"/>
+  <rect x="20" y="40" width="340" height="90" rx="6" class="badbox"/>
+  <text x="34" y="62" class="h">名簿</text>
+  <text x="34" y="86" class="mono">佐藤　sato1234</text>
+  <text x="34" y="106" class="mono">鈴木　suzuki2020</text>
+  <text x="200" y="86" class="redt">← そのままの文字</text>
+  <rect x="20" y="145" width="340" height="70" rx="6" class="badbox"/>
+  <text x="34" y="170">ログイン失敗　100回目</text>
+  <text x="34" y="192">→ まだ何度でも試せる</text>
+  <text x="20" y="250" class="caption">名簿が漏れると全員の合言葉が読まれる</text>
+  <text x="20" y="272" class="caption">総当たりも使い回しの組も試し放題</text>
+  <rect x="400" y="40" width="340" height="90" rx="6" class="goodbox"/>
+  <text x="414" y="62" class="h">名簿</text>
+  <text x="414" y="86" class="mono">佐藤　$2b$12$Xk9…</text>
+  <text x="414" y="106" class="mono">鈴木　$2b$12$Qa3…</text>
+  <text x="600" y="86" class="greent">← 元に戻せない形</text>
+  <rect x="400" y="145" width="165" height="70" rx="6" class="goodbox"/>
+  <text x="414" y="170">5回失敗</text>
+  <text x="414" y="192">→ 15分待つ</text>
+  <rect x="575" y="145" width="165" height="70" rx="6" class="goodbox"/>
+  <text x="589" y="170">スマホの数字</text>
+  <text x="589" y="192">4 8 2 9 1 3</text>
+  <text x="400" y="250" class="caption">漏れてもそのままは読めない（弱い合言葉は推測され得る）</text>
+  <text x="400" y="272" class="caption">合言葉が漏れても、もう一つの確かめで止まる</text>
+</svg>

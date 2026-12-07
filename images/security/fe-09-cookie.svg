@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" width="760" height="280" role="img" aria-labelledby="t d">
+  <title id="t">ログインの入館証は表側のプログラムから読めない場所に置く</title>
+  <desc id="d">左の避けたい例では、入館証が表側のプログラムから自由に読める場所に置かれ、仕込まれたプログラムが入館証を読んで攻撃者へ送り、パスワードなしで本人になりすまされる。右の改善例では、入館証がHttpOnly、Secure、SameSiteの三つの設定付きのCookieに入っており、表側のプログラムからは読めないので取り出せない。</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif; font-size: 13px; fill: #222; }
+    .bad { fill: #b42318; font-weight: bold; font-size: 15px; }
+    .good { fill: #067647; font-weight: bold; font-size: 15px; }
+    .screen { fill: #fff; stroke: #9a9a9a; }
+    .field { fill: #fff; stroke: #b0b0b0; }
+    .muted { fill: #6b6b6b; font-size: 12px; }
+    .btn { fill: #1f5fbf; }
+    .btntext { fill: #fff; font-weight: bold; }
+    .caption { font-size: 13px; fill: #444; }
+    .h { font-weight: bold; font-size: 15px; }
+    .small { font-size: 12px; }
+    .arrow { stroke: #555; stroke-width: 1.5; fill: none; marker-end: url(#ah); }
+    .redarrow { stroke: #b42318; stroke-width: 1.8; fill: none; marker-end: url(#ahr); }
+    .greenarrow { stroke: #067647; stroke-width: 1.8; fill: none; marker-end: url(#ahg); }
+    .redbox { fill: #fdecea; stroke: #b42318; }
+    .greenbox { fill: #e8f5ee; stroke: #067647; }
+    .redtext { fill: #b42318; font-weight: bold; }
+    .greentext { fill: #067647; font-weight: bold; }
+    .divider { stroke: #ddd; stroke-dasharray: 4 4; }
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker>
+    <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b42318"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#067647"/></marker>
+  </defs>
+  <rect width="760" height="280" fill="#fff"/>
+  <line x1="385" y1="10" x2="385" y2="290" class="divider"/>
+  <text x="20" y="24" class="bad">避けたい例</text>
+  <rect x="20" y="40" width="350" height="140" rx="6" class="screen"/>
+  <text x="32" y="62" class="small muted">利用者のブラウザ</text>
+  <rect x="32" y="74" width="150" height="46" rx="4" class="redbox"/>
+  <text x="42" y="94" class="small">localStorage</text>
+  <text x="42" y="112" class="small redtext">入館証 abc123…</text>
+  <rect x="210" y="74" width="148" height="46" rx="4" class="field"/>
+  <text x="220" y="94" class="small">仕込まれた</text>
+  <text x="220" y="112" class="small">プログラム</text>
+  <path d="M206,97 L186,97" class="redarrow"/>
+  <text x="32" y="150" class="small">表側のプログラムから自由に読める</text>
+  <text x="32" y="168" class="small redtext">→ 読んで攻撃者へ送る</text>
+  <rect x="20" y="196" width="350" height="40" rx="6" class="redbox"/>
+  <text x="195" y="221" text-anchor="middle" class="redtext">パスワードなしで本人になりすまされる</text>
+
+  <text x="400" y="24" class="good">改善例</text>
+  <rect x="400" y="40" width="340" height="140" rx="6" class="screen"/>
+  <text x="412" y="62" class="small muted">利用者のブラウザ</text>
+  <rect x="412" y="74" width="170" height="64" rx="4" class="greenbox"/>
+  <text x="422" y="94" class="small">Cookie 入館証</text>
+  <text x="422" y="112" class="small greentext">HttpOnly・Secure</text>
+  <text x="422" y="130" class="small greentext">SameSite</text>
+  <rect x="598" y="74" width="130" height="46" rx="4" class="field"/>
+  <text x="608" y="94" class="small">仕込まれた</text>
+  <text x="608" y="112" class="small">プログラム</text>
+  <text x="412" y="160" class="small">表側のプログラムからは読めない</text>
+  <rect x="400" y="196" width="340" height="40" rx="6" class="greenbox"/>
+  <text x="570" y="221" text-anchor="middle" class="greentext">入館証を取り出せない</text>
+  <text x="20" y="266" class="caption">ログアウトでは裏側でも入館証を無効にする。有効期限も付ける</text>
+</svg>

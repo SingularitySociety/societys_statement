@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" width="760" height="290" role="img" aria-labelledby="t d">
+  <title id="t">他人の書いた文字は文字として画面に出す</title>
+  <desc id="d">左の避けたい例では、掲示板の書き込みに仕込まれた画像の印をそのまま差し込み、見た人のブラウザが印として解釈してプログラムが動き、ログイン情報が攻撃者へ送られる。右の改善例では、記号を文字に置き換えてから差し込むので、画面には文字が見えるだけで何も動かない。</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif; font-size: 13px; fill: #222; }
+    .bad { fill: #b42318; font-weight: bold; font-size: 15px; }
+    .good { fill: #067647; font-weight: bold; font-size: 15px; }
+    .screen { fill: #fff; stroke: #9a9a9a; }
+    .field { fill: #fff; stroke: #b0b0b0; }
+    .muted { fill: #6b6b6b; font-size: 12px; }
+    .btn { fill: #1f5fbf; }
+    .btntext { fill: #fff; font-weight: bold; }
+    .caption { font-size: 13px; fill: #444; }
+    .h { font-weight: bold; font-size: 15px; }
+    .small { font-size: 12px; }
+    .arrow { stroke: #555; stroke-width: 1.5; fill: none; marker-end: url(#ah); }
+    .redarrow { stroke: #b42318; stroke-width: 1.8; fill: none; marker-end: url(#ahr); }
+    .greenarrow { stroke: #067647; stroke-width: 1.8; fill: none; marker-end: url(#ahg); }
+    .redbox { fill: #fdecea; stroke: #b42318; }
+    .greenbox { fill: #e8f5ee; stroke: #067647; }
+    .redtext { fill: #b42318; font-weight: bold; }
+    .greentext { fill: #067647; font-weight: bold; }
+    .divider { stroke: #ddd; stroke-dasharray: 4 4; }
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker>
+    <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b42318"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#067647"/></marker>
+  </defs>
+  <rect width="760" height="290" fill="#fff"/>
+  <line x1="385" y1="10" x2="385" y2="290" class="divider"/>
+  <text x="20" y="24" class="bad">避けたい例</text>
+  <rect x="20" y="40" width="350" height="56" rx="6" class="screen"/>
+  <text x="32" y="60" class="small muted">掲示板の書き込み（攻撃者）</text>
+  <text x="32" y="82" class="small">&lt;img src="x" onerror="…"&gt;</text>
+  <path d="M195,100 L195,124" class="redarrow"/>
+  <text x="205" y="117" class="small">そのまま差し込む</text>
+  <rect x="20" y="128" width="350" height="56" rx="6" class="screen"/>
+  <text x="32" y="148" class="small muted">見た人のブラウザ</text>
+  <text x="32" y="170" class="small redtext">印として解釈 → プログラムが動く</text>
+  <path d="M195,188 L195,206" class="redarrow"/>
+  <rect x="20" y="210" width="350" height="40" rx="6" class="redbox"/>
+  <text x="195" y="235" text-anchor="middle" class="redtext">ログイン情報が攻撃者へ送られる</text>
+
+  <text x="400" y="24" class="good">改善例</text>
+  <rect x="400" y="40" width="340" height="56" rx="6" class="screen"/>
+  <text x="412" y="60" class="small muted">掲示板の書き込み（攻撃者）</text>
+  <text x="412" y="82" class="small">&lt;img src="x" onerror="…"&gt;</text>
+  <path d="M570,100 L570,124" class="greenarrow"/>
+  <text x="580" y="117" class="small">記号を文字に置き換える</text>
+  <rect x="400" y="128" width="340" height="56" rx="6" class="screen"/>
+  <text x="412" y="148" class="small muted">見た人のブラウザ</text>
+  <text x="412" y="170" class="small greentext">「&lt;img …&gt;」という文字が見えるだけ</text>
+  <path d="M570,188 L570,206" class="greenarrow"/>
+  <rect x="400" y="210" width="340" height="40" rx="6" class="greenbox"/>
+  <text x="570" y="235" text-anchor="middle" class="greentext">何も動かない</text>
+  <text x="20" y="276" class="caption">他人の書いた文字は、いつも「文字として」画面に出す</text>
+</svg>

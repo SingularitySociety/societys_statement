@@ -55,7 +55,7 @@ AI が毎回読む指示書（Claude Code なら `CLAUDE.md`）に、次の節�
 ### 保存
 - data/ に書くのは、保存の関門（saveReservation など）だけ。ほかから直接書かない
 - 関門は docs/data-model.md どおりかを確かめ、違えば保存しない
-- 保存は一時ファイルに書いてから rename で置き換える
+- 保存は一時ファイルに書き、fsync してから rename で置き換える
 - 記録に version を持たせ、読んだあとに変わっていたら保存しない
 - 記録を消すときは、本当に消すか印をつけるかを docs/data-model.md で確かめる
 

@@ -33,24 +33,29 @@ Unterminated string in JSON at position 3342336 (line 185049 column 24)
 
 防ぎ方は簡単です。元のファイルに直接書かず、次の二段階にします。
 
-1. **一時的なファイルに全部書く** … `reservations.json.tmp` のような別の名前で、最後まで書く
+1. **一時的なファイルに全部書く** … `reservations.json.tmp` のような別の名前で、最後まで書く。書いたら、中身をディスクへ確実に書き出させる（fsync）
 2. **名前を変えて置き換える** … 書き終わったら、`reservations.json.tmp` の名前を `reservations.json` に変える
 
 名前を変える操作は、同じディスクの中なら「全部変わるか、まったく変わらないか」のどちらかになります（途中の状態がない）。途中で止まっても、残るのは「古いままの `reservations.json`」と「書きかけの `.tmp`」です。元のファイルは壊れません。
 
-コードにすると数行です。AI に「保存は一時ファイルに書いてから rename で置き換えて」と頼めば作れます。
+一つめの「ディスクへ確実に書き出させる」は、電源が落ちたときのための手順です。パソコンは、書いたつもりの中身をしばらく手元に置いてから、まとめてディスクへ書きます。この手順を省くと、アプリが止まったときは守れても、電源が落ちたときに「名前は変わったのに、中身がまだ書かれていない」ことが起こりえます。
+
+コードにすると数行です。AI に「保存は一時ファイルに書いて fsync してから、rename で置き換えて」と頼めば作れます。
 
 ```js
-import { writeFileSync, renameSync } from "node:fs";
+import { openSync, writeFileSync, fsyncSync, closeSync, renameSync } from "node:fs";
 
 const saveSafely = (path, data) => {
   const tmp = `${path}.tmp`;
-  writeFileSync(tmp, JSON.stringify(data, null, 2));
+  const fd = openSync(tmp, "w");
+  writeFileSync(fd, JSON.stringify(data, null, 2));
+  fsyncSync(fd);
+  closeSync(fd);
   renameSync(tmp, path);
 };
 ```
 
-自分で書かずに、この仕組みを持った部品（Node.js なら `write-file-atomic`）を使うこともできます。データベース（SQLite など）は、こうした「全部か、何もなしか」の保存を、最初から自分で行っています。SQLite の公式文書は、この性質を「atomic commit（全部か何もなしの書き込み）」と呼び、電源が落ちても壊れない仕組みを詳しく説明しています（[付録A](apx-a-database.md)）。
+電源が落ちたときまで厳密に守るには、名前を変えたあとのフォルダにも同じ書き出しが要り、その書き方は OS によって違います。自分で書かずに、この仕組みを持った部品（Node.js なら `write-file-atomic`。fsync は標準で行います）を使うほうが確実です。データベース（SQLite など）は、こうした「全部か、何もなしか」の保存を、最初から自分で行っています。SQLite の公式文書は、この性質を「atomic commit（全部か何もなしの書き込み）」と呼び、電源が落ちても壊れない仕組みを詳しく説明しています（[付録A](apx-a-database.md)）。
 
 > 💡 **保存は関門の中で** — 壊れない保存の仕組みは、[第12章](12-validation.md)の保存の関門の最後に入れます。保存する場所が一か所なら、壊れない保存も一か所に書くだけで済みます。
 
@@ -94,13 +99,13 @@ Expected double-quoted property name in JSON at position 8 (line 1 column 9)
 
 ## やってみる
 
-自分のアプリのデータを写したフォルダを作り、その中の JSON を一つ開いて、最後の `]` を消して保存してください。アプリ（またはブラウザ）で読ませると、何が起きるかを確かめます。次に、AI に「保存の処理が一時ファイルと rename を使っているか確かめて、使っていなければ直して」と頼みます。
+自分のアプリのデータを写したフォルダを作り、その中の JSON を一つ開いて、最後の `]` を消して保存してください。アプリ（またはブラウザ）で読ませると、何が起きるかを確かめます。次に、AI に「保存の処理が一時ファイル、fsync、rename を使っているか確かめて、使っていなければ直して」と頼みます。
 
 ## 出典
 
 - SQLite「[Atomic Commit In SQLite](https://www.sqlite.org/atomiccommit.html)」
 - npm「[write-file-atomic](https://github.com/npm/write-file-atomic)」
-- Node.js「[File system](https://nodejs.org/api/fs.html)」（`fs.rename` など）
+- Node.js「[File system](https://nodejs.org/api/fs.html)」（`fs.rename`、`fs.fsync` など）
 
 ---
 

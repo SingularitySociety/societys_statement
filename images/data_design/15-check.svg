@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" width="760" height="280" role="img" aria-labelledby="t d">
   <title id="t">中身は機械に点検させる</title>
-  <desc id="d">左は予約の一覧を虫眼鏡で一件ずつ見ていて、参照切れや抜けを見落としている。右は「点検」の仕組みが件数・抜け・決めた値・参照切れ・重複の五つを順に確かめ、問題を一覧にして出している。</desc>
+  <desc id="d">左は予約の一覧を虫眼鏡で一件ずつ見ていて、参照切れや抜けを見落としている。右は「点検」の仕組みが件数・抜け・決めた値・参照切れ・重複の五つを順に確かめ、問題を一覧にし、メールアドレスが同じ会員は人が確かめるものとして分けて出している。</desc>
   <style>
     text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif; font-size: 13px; fill: #222; }
     .bad { fill: #b42318; font-weight: bold; font-size: 15px; }
@@ -45,7 +45,7 @@
   <text x="540" y="114" class="ngt">r_0004: Confirmed は一覧外</text>
   <text x="540" y="132" class="ngt">r_0004: 明細がない</text>
   <text x="540" y="150" class="ngt">r_0005: 開始日時がない</text>
-  <text x="540" y="168" class="ngt">メール重複 c_002, c_004</text>
-  <text x="540" y="186" class="ngt">s_01 12/11 14:00 が重複</text>
+  <text x="540" y="168" class="ngt">s_01 12/11 14:00 が重複</text>
+  <text x="540" y="186" class="ngt" style="fill:#f4d58d">確認: メール同じ c_002, c_004</text>
   <text x="400" y="266" class="caption">決まった問いを全部の記録に当て、問題を一覧にする</text>
 </svg>

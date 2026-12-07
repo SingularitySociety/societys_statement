@@ -1062,11 +1062,11 @@ whsec_1234...      ← Webhook 署名検証
 
 ## 25. WAF・クラウドセキュリティ
 
-「**アプリの前段で防げるものはアプリより前で防ぐ**」が鉄則。
+「**アプリの前段で防げるものはアプリより前で防ぐ**」。ただし WAF は **安い保険** で、置いても安全にはならない。認可（他人のデータの番号を変える）や業務ロジック（手順の飛ばし・マイナス数量）は形がふつうのリクエストなので WAF では止まらず、アプリ側の対策が本体。考え方と使い方 → [入口の門番（WAF）を、安い保険として置く](./security/backend/12-waf.md)
 
 ### 24.1 WAF（Web Application Firewall）
 
-- [ ] **公開エンドポイントの前に WAF を必ず置く**：
+- [ ] **公開エンドポイントの前に WAF を置く（安い保険として推奨）**：アプリ側の対策の代わりにはしない
   - **CDN 統合型**：Cloudflare WAF / Fastly Next-Gen WAF / AWS CloudFront + AWS WAF — 推奨（CDN とまとめて運用）
   - **クラウド単独**：AWS WAF / GCP Cloud Armor / Azure WAF
   - **オープンソース**：ModSecurity（Nginx / Apache）
@@ -1080,7 +1080,8 @@ whsec_1234...      ← Webhook 署名検証
   - L7：WAF + rate limit
   - **Shield Advanced / Cloudflare Enterprise** は事業規模次第
 - [ ] **ログを別ストレージに集約**（S3 + Athena, BigQuery）— 攻撃分析に必須
-- [ ] **誤検知（false positive）対応プロセス**：count モードで観察 → block に切り替え
+- [ ] **誤検知（false positive）対応プロセス**：count モードで観察 → block に切り替え。誤検知はその path / パラメータに絞って除外し、WAF 全体は止めない
+- [ ] **WAF を迂回する経路を閉じる**：オリジンは CDN / WAF 経由のリクエストだけを受け付ける（直接アクセスを拒否）
 - [ ] **ジオブロック**：サービスを提供しない国を block（攻撃面減）
 - [ ] **Tor 出口ノードの block**（必要なサービスでなければ）
 

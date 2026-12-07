@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" width="760" height="290" role="img" aria-labelledby="t d">
   <title id="t">ほかのサイトからの頼みごとを通さない</title>
-  <desc id="d">左の避けたい例では、利用者が銀行にログインしたまま悪いページを開くと、悪いページが裏で送金を頼み、ブラウザが銀行の入館証を自動で添えるので、銀行は本人の頼みと見なして送金する。右の改善例では、ほかのサイトからの頼みにはブラウザが入館証を添えず、正規の画面だけが持つ合言葉もないので、銀行が断る。</desc>
+  <desc id="d">左の避けたい例では、利用者が銀行にログインしたまま悪いページを開くと、悪いページが裏で送金を頼み、ブラウザが銀行の入館証を自動で添えるので、銀行は本人の頼みと見なして送金する。右の改善例では、送金はPOSTで送る決まりになっていて、正規の画面だけが持つ合言葉（トークン）が要る。悪いページは合言葉を知らないので、銀行が断る。</desc>
   <style>
     text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif; font-size: 13px; fill: #222; }
     .bad { fill: #b42318; font-weight: bold; font-size: 15px; }
@@ -28,7 +28,7 @@
     <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#067647"/></marker>
   </defs>
   <rect width="760" height="290" fill="#fff"/>
-  <line x1="385" y1="10" x2="385" y2="290" class="divider"/>
+  <line x1="385" y1="10" x2="385" y2="255" class="divider"/>
   <text x="20" y="24" class="bad">避けたい例</text>
   <rect x="20" y="40" width="350" height="50" rx="6" class="redbox"/>
   <text x="32" y="70" class="small">悪いページ：裏で「10万円送れ」を送る</text>
@@ -47,10 +47,10 @@
   <path d="M570,94 L570,114" class="greenarrow"/>
   <rect x="400" y="118" width="340" height="50" rx="6" class="screen"/>
   <text x="412" y="140" class="small muted">利用者のブラウザ</text>
-  <text x="412" y="159" class="small">ほかのサイトからなので入館証を添えない</text>
+  <text x="412" y="159" class="small">頼みごとに、正規の画面の合言葉が付いていない</text>
   <path d="M570,172 L570,192" class="greenarrow"/>
   <rect x="400" y="196" width="340" height="50" rx="6" class="greenbox"/>
   <text x="412" y="218" class="small muted">銀行</text>
-  <text x="412" y="237" class="small greentext">入館証も合言葉もない → 断る</text>
-  <text x="20" y="276" class="caption">守り：入館証の SameSite、正規の画面だけが持つ合言葉（トークン）</text>
+  <text x="412" y="237" class="small greentext">合言葉がない → 断る</text>
+  <text x="20" y="276" class="caption">守り：正規の画面だけが持つ合言葉（トークン）と、GET で変えないこと。SameSite は補助</text>
 </svg>

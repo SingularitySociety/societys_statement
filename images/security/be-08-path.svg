@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" width="760" height="310" role="img" aria-labelledby="t d">
   <title id="t">受け取ったファイル名と置き場の外</title>
-  <desc id="d">左はファイル名に ../ が三つ入っていて、写真の置き場 uploads から上の棚へ三回さかのぼり、etc の中の passwd に届いてしまう。右は裏側がファイルに新しい名前を付け直し、つないだ場所が置き場の中かを確かめて、外なら断る。</desc>
+  <desc id="d">左はファイル名に ../ が三つ入っていて、写真の置き場 uploads から上の棚へ三回さかのぼり、etc の中の passwd に届いてしまう。右は裏側がファイルに新しい名前を付け直す。名前を指定されたときは、近道（シンボリックリンク）までたどった本当の行き先が置き場の中かを確かめて、外なら断る。</desc>
   <style>
     text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif; font-size: 13px; fill: #222; }
     .bad { fill: #b42318; font-weight: bold; font-size: 15px; }
@@ -57,8 +57,8 @@
   <text x="412" y="68" class="small">photo.jpg を受け取ったら</text>
   <text x="412" y="90" class="small">→ 7f3a9c2e.jpg と名前を付け直して保存</text>
   <rect x="400" y="122" width="340" height="84" rx="6" class="goodbox"/>
-  <text x="412" y="146" class="small">名前を指定されたら、つないだ結果が</text>
-  <text x="412" y="168" class="small">/srv/app/uploads/ の中かを確かめる</text>
+  <text x="412" y="146" class="small">名前を指定されたら、近道までたどった</text>
+  <text x="412" y="168" class="small">本当の行き先が uploads の中かを確かめる</text>
   <text x="412" y="190" class="small">→ 外なら断る</text>
   <text x="400" y="260" class="caption">利用者の付けた名前を、</text>
   <text x="400" y="282" class="caption">そのまま場所として使わない</text>

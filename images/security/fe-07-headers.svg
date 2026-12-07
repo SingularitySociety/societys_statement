@@ -43,7 +43,7 @@
   <text x="20" y="216" class="small">仕込まれたプログラム</text>
   <text x="290" y="216" class="small redtext">動かす</text>
   <rect x="20" y="232" width="350" height="40" rx="6" class="redbox"/>
-  <text x="195" y="257" text-anchor="middle" class="redtext">何でも読み込み、何でも動かす</text>
+  <text x="195" y="257" text-anchor="middle" class="redtext">仕込まれたものも止められない</text>
 
   <text x="400" y="24" class="good">改善例</text>
   <rect x="400" y="40" width="340" height="36" rx="6" class="greenbox"/>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 306" width="760" height="306" role="img" aria-labelledby="t d">
+  <title id="t">札（ヘッダー）で読み込んでよい出どころをブラウザに伝える</title>
+  <desc id="d">左の避けたい例では、札のないページで、自分のプログラム、許可したCDNの部品、知らない出どころの部品、仕込まれたプログラムのすべてをブラウザが動かす。右の改善例では、ページに自分とcdn.example.comだけを許す許可リストの札が付いており、ブラウザは許可したものだけを動かし、知らない出どころの部品と仕込まれたプログラムを止める。</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif; font-size: 13px; fill: #222; }
+    .bad { fill: #b42318; font-weight: bold; font-size: 15px; }
+    .good { fill: #067647; font-weight: bold; font-size: 15px; }
+    .screen { fill: #fff; stroke: #9a9a9a; }
+    .field { fill: #fff; stroke: #b0b0b0; }
+    .muted { fill: #6b6b6b; font-size: 12px; }
+    .btn { fill: #1f5fbf; }
+    .btntext { fill: #fff; font-weight: bold; }
+    .caption { font-size: 13px; fill: #444; }
+    .h { font-weight: bold; font-size: 15px; }
+    .small { font-size: 12px; }
+    .arrow { stroke: #555; stroke-width: 1.5; fill: none; marker-end: url(#ah); }
+    .redarrow { stroke: #b42318; stroke-width: 1.8; fill: none; marker-end: url(#ahr); }
+    .greenarrow { stroke: #067647; stroke-width: 1.8; fill: none; marker-end: url(#ahg); }
+    .redbox { fill: #fdecea; stroke: #b42318; }
+    .greenbox { fill: #e8f5ee; stroke: #067647; }
+    .redtext { fill: #b42318; font-weight: bold; }
+    .greentext { fill: #067647; font-weight: bold; }
+    .divider { stroke: #ddd; stroke-dasharray: 4 4; }
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker>
+    <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b42318"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#067647"/></marker>
+  </defs>
+  <rect width="760" height="306" fill="#fff"/>
+  <line x1="385" y1="10" x2="385" y2="300" class="divider"/>
+  <text x="20" y="24" class="bad">避けたい例</text>
+  <rect x="20" y="40" width="350" height="36" rx="6" class="screen"/>
+  <text x="32" y="63" class="small">ページ（札なし）</text>
+  <text x="20" y="104" class="small muted">読み込もうとするもの</text>
+  <text x="290" y="104" class="small muted">ブラウザ</text>
+  <text x="20" y="132" class="small">自分のサイトのプログラム</text>
+  <text x="290" y="132" class="small">動かす</text>
+  <text x="20" y="160" class="small">許可したCDNの部品</text>
+  <text x="290" y="160" class="small">動かす</text>
+  <text x="20" y="188" class="small">知らない出どころの部品</text>
+  <text x="290" y="188" class="small redtext">動かす</text>
+  <text x="20" y="216" class="small">仕込まれたプログラム</text>
+  <text x="290" y="216" class="small redtext">動かす</text>
+  <rect x="20" y="232" width="350" height="40" rx="6" class="redbox"/>
+  <text x="195" y="257" text-anchor="middle" class="redtext">仕込まれたものも止められない</text>
+
+  <text x="400" y="24" class="good">改善例</text>
+  <rect x="400" y="40" width="340" height="36" rx="6" class="greenbox"/>
+  <text x="412" y="63" class="small greentext">札：許可リスト（自分＋cdn.example.com）</text>
+  <text x="400" y="104" class="small muted">読み込もうとするもの</text>
+  <text x="670" y="104" class="small muted">ブラウザ</text>
+  <text x="400" y="132" class="small">自分のサイトのプログラム</text>
+  <text x="670" y="132" class="small">動かす</text>
+  <text x="400" y="160" class="small">許可したCDNの部品</text>
+  <text x="670" y="160" class="small">動かす</text>
+  <text x="400" y="188" class="small">知らない出どころの部品</text>
+  <text x="670" y="188" class="small greentext">止める</text>
+  <text x="400" y="216" class="small">仕込まれたプログラム</text>
+  <text x="670" y="216" class="small greentext">止める</text>
+  <rect x="400" y="232" width="340" height="40" rx="6" class="greenbox"/>
+  <text x="570" y="257" text-anchor="middle" class="greentext">許可したものだけを動かす</text>
+  <text x="20" y="294" class="caption">CSP は、仕込まれても動かさないための保険。置き換え（第4章）と組み合わせる</text>
+</svg>

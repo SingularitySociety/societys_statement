@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" width="760" height="290" role="img" aria-labelledby="t d">
+  <title id="t">窓口の回数の上限とお金のかかる処理</title>
+  <desc id="d">左は上限のない窓口に大量の頼みごとが届き、SMSの請求書が積み上がる。右は窓口の前に1分に5回までの札があり、6回目からの頼みごとは断られる。</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif; font-size: 13px; fill: #222; }
+    .bad { fill: #b42318; font-weight: bold; font-size: 15px; }
+    .good { fill: #067647; font-weight: bold; font-size: 15px; }
+    .screen { fill: #fff; stroke: #9a9a9a; }
+    .badbox { fill: #fef3f2; stroke: #b42318; }
+    .goodbox { fill: #ecfdf3; stroke: #067647; }
+    .infobox { fill: #eef4ff; stroke: #1f5fbf; }
+    .muted { fill: #6b6b6b; font-size: 12px; }
+    .caption { font-size: 13px; fill: #444; }
+    .h { font-weight: bold; font-size: 15px; }
+    .small { font-size: 12px; }
+    .mono { font-family: Menlo, Consolas, monospace; font-size: 12px; }
+    .redt { fill: #b42318; font-weight: bold; }
+    .greent { fill: #067647; font-weight: bold; }
+    .bluet { fill: #1f5fbf; font-weight: bold; }
+    .line { stroke: #6b6b6b; stroke-width: 1.5; fill: none; }
+    .redline { stroke: #b42318; stroke-width: 2; fill: none; }
+    .greenline { stroke: #067647; stroke-width: 2; fill: none; }
+    .blueline { stroke: #1f5fbf; stroke-width: 2; fill: none; }
+    .dash { stroke: #9a9a9a; stroke-width: 1.5; fill: none; stroke-dasharray: 6 4; }
+    .divider { stroke: #d5d5d5; stroke-width: 1; }
+  </style>
+  <defs>
+    <marker id="a-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b6b6b"/></marker>
+    <marker id="a-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b42318"/></marker>
+    <marker id="a-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#067647"/></marker>
+    <marker id="a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fbf"/></marker>
+  </defs>
+  <rect width="760" height="290" fill="#fff"/>
+  <text x="20" y="24" class="bad">避けたい例</text>
+  <text x="400" y="24" class="good">改善例</text>
+  <line x1="380" y1="10" x2="380" y2="280" class="divider"/>
+  <line x1="24" y1="50" x2="130" y2="110" class="redline" marker-end="url(#a-red)"/>
+  <line x1="24" y1="70" x2="130" y2="110" class="redline" marker-end="url(#a-red)"/>
+  <line x1="24" y1="90" x2="130" y2="110" class="redline" marker-end="url(#a-red)"/>
+  <line x1="24" y1="110" x2="130" y2="110" class="redline" marker-end="url(#a-red)"/>
+  <line x1="24" y1="130" x2="130" y2="110" class="redline" marker-end="url(#a-red)"/>
+  <line x1="24" y1="150" x2="130" y2="110" class="redline" marker-end="url(#a-red)"/>
+  <line x1="24" y1="170" x2="130" y2="110" class="redline" marker-end="url(#a-red)"/>
+  <rect x="134" y="80" width="90" height="60" rx="6" class="badbox"/>
+  <text x="179" y="115" text-anchor="middle" class="small">SMS の窓口</text>
+  <line x1="226" y1="110" x2="252" y2="110" class="redline" marker-end="url(#a-red)"/>
+  <rect x="256" y="60" width="104" height="100" rx="6" class="badbox"/>
+  <text x="308" y="88" text-anchor="middle">請求書</text>
+  <text x="308" y="110" text-anchor="middle">10万通</text>
+  <text x="308" y="132" text-anchor="middle">あなた払い</text>
+  <text x="20" y="220" class="caption">プログラムなら1秒に何百回でも頼める</text>
+  <text x="20" y="242" class="caption">知らない人の電話へ大量に送られ、</text>
+  <text x="20" y="264" class="caption">請求はあなたに来る</text>
+  <line x1="404" y1="50" x2="500" y2="110" class="greenline" marker-end="url(#a-green)"/>
+  <line x1="404" y1="70" x2="500" y2="110" class="greenline" marker-end="url(#a-green)"/>
+  <line x1="404" y1="90" x2="500" y2="110" class="greenline" marker-end="url(#a-green)"/>
+  <line x1="404" y1="110" x2="500" y2="110" class="greenline" marker-end="url(#a-green)"/>
+  <line x1="404" y1="130" x2="500" y2="110" class="greenline" marker-end="url(#a-green)"/>
+  <line x1="404" y1="150" x2="500" y2="110" class="redline" marker-end="url(#a-red)"/>
+  <line x1="404" y1="170" x2="500" y2="110" class="redline" marker-end="url(#a-red)"/>
+  <rect x="504" y="74" width="110" height="72" rx="6" class="goodbox"/>
+  <text x="559" y="100" text-anchor="middle" class="greent">1分に</text>
+  <text x="559" y="122" text-anchor="middle" class="greent">5回まで</text>
+  <line x1="616" y1="110" x2="650" y2="110" class="greenline" marker-end="url(#a-green)"/>
+  <rect x="654" y="84" width="86" height="52" rx="6" class="screen"/>
+  <text x="697" y="115" text-anchor="middle" class="small">SMS 送信</text>
+  <text x="470" y="190" class="redt">6回目から「しばらく待って」と断る</text>
+  <text x="400" y="242" class="caption">窓口ごとに回数・量の上限を決め、</text>
+  <text x="400" y="264" class="caption">外のサービスにも使える額の上限を設定</text>
+</svg>

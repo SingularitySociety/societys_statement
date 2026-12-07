@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" width="760" height="280" role="img" aria-labelledby="t d">
+  <title id="t">画面の値段を書き換えても、裏側が調べ直せば被害は出ない</title>
+  <desc id="d">左の避けたい例では、利用者が開発者ツールで画面の1万円を0円に書き換えて送り、裏側が届いた金額をそのまま請求するので0円で注文が成立する。右の改善例では、表側は商品Aを1個という希望だけを送り、裏側が帳簿で値段を調べ直して1万円で請求する。</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif; font-size: 13px; fill: #222; }
+    .bad { fill: #b42318; font-weight: bold; font-size: 15px; }
+    .good { fill: #067647; font-weight: bold; font-size: 15px; }
+    .screen { fill: #fff; stroke: #9a9a9a; }
+    .field { fill: #fff; stroke: #b0b0b0; }
+    .muted { fill: #6b6b6b; font-size: 12px; }
+    .btn { fill: #1f5fbf; }
+    .btntext { fill: #fff; font-weight: bold; }
+    .caption { font-size: 13px; fill: #444; }
+    .h { font-weight: bold; font-size: 15px; }
+    .small { font-size: 12px; }
+    .arrow { stroke: #555; stroke-width: 1.5; fill: none; marker-end: url(#ah); }
+    .redarrow { stroke: #b42318; stroke-width: 1.8; fill: none; marker-end: url(#ahr); }
+    .greenarrow { stroke: #067647; stroke-width: 1.8; fill: none; marker-end: url(#ahg); }
+    .redbox { fill: #fdecea; stroke: #b42318; }
+    .greenbox { fill: #e8f5ee; stroke: #067647; }
+    .redtext { fill: #b42318; font-weight: bold; }
+    .greentext { fill: #067647; font-weight: bold; }
+    .divider { stroke: #ddd; stroke-dasharray: 4 4; }
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker>
+    <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b42318"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#067647"/></marker>
+  </defs>
+  <rect width="760" height="280" fill="#fff"/>
+  <line x1="385" y1="10" x2="385" y2="280" class="divider"/>
+  <text x="20" y="24" class="bad">避けたい例</text>
+  <rect x="20" y="40" width="150" height="130" rx="6" class="screen"/>
+  <text x="32" y="62" class="small muted">利用者の画面</text>
+  <text x="32" y="88">商品A</text>
+  <text x="32" y="110" class="muted">10,000円</text>
+  <line x1="30" y1="106" x2="94" y2="106" stroke="#b42318" stroke-width="1.5"/>
+  <text x="100" y="110" class="redtext">0円</text>
+  <text x="32" y="140" class="small">開発者ツールで</text>
+  <text x="32" y="158" class="small">書き換え</text>
+  <path d="M174,105 L214,105" class="redarrow"/>
+  <text x="194" y="96" text-anchor="middle" class="small">金額0</text>
+  <rect x="218" y="40" width="152" height="130" rx="6" class="screen"/>
+  <text x="230" y="62" class="small muted">裏側</text>
+  <text x="230" y="90">届いた金額を</text>
+  <text x="230" y="110">そのまま請求</text>
+  <rect x="20" y="190" width="350" height="40" rx="6" class="redbox"/>
+  <text x="195" y="215" text-anchor="middle" class="redtext">0円で注文が成立してしまう</text>
+  <text x="20" y="262" class="caption">表側の計算を裏側が信じている</text>
+
+  <text x="400" y="24" class="good">改善例</text>
+  <rect x="400" y="40" width="150" height="130" rx="6" class="screen"/>
+  <text x="412" y="62" class="small muted">利用者の画面</text>
+  <text x="412" y="88">商品A</text>
+  <text x="412" y="110">10,000円</text>
+  <text x="412" y="140" class="small">送るのは希望だけ</text>
+  <path d="M554,105 L594,105" class="greenarrow"/>
+  <text x="574" y="96" text-anchor="middle" class="small">A×1</text>
+  <rect x="598" y="40" width="142" height="130" rx="6" class="screen"/>
+  <text x="610" y="62" class="small muted">裏側</text>
+  <text x="610" y="90">帳簿で値段を</text>
+  <text x="610" y="110">調べ直す</text>
+  <text x="610" y="140" class="small">A＝10,000円</text>
+  <rect x="400" y="190" width="340" height="40" rx="6" class="greenbox"/>
+  <text x="570" y="215" text-anchor="middle" class="greentext">書き換えても10,000円で請求</text>
+  <text x="400" y="262" class="caption">値段・権限・割引は裏側が決める</text>
+</svg>

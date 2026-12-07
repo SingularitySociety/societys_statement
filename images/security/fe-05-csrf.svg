@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" width="760" height="290" role="img" aria-labelledby="t d">
   <title id="t">ほかのサイトからの頼みごとを通さない</title>
-  <desc id="d">左の避けたい例では、利用者が銀行にログインしたまま悪いページを開くと、悪いページが裏で送金を頼み、ブラウザが銀行の入館証を自動で添えるので、銀行は本人の頼みと見なして送金する。右の改善例では、送金はPOSTで送る決まりになっていて、正規の画面だけが持つ合言葉（トークン）が要る。悪いページは合言葉を知らないので、銀行が断る。</desc>
+  <desc id="d">左の避けたい例では、利用者が銀行にログインしたまま別の悪いサイトを開くと、そのサイトのページが裏で送金を頼み、ブラウザが銀行の入館証を自動で添えるので、銀行は本人の頼みと見なして送金する。右の改善例では、送金はPOSTで送る決まりになっていて、正規の画面だけが持つ合言葉（トークン）が要る。悪いページは合言葉を知らないので、銀行が断る。</desc>
   <style>
     text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif; font-size: 13px; fill: #222; }
     .bad { fill: #b42318; font-weight: bold; font-size: 15px; }
@@ -31,7 +31,7 @@
   <line x1="385" y1="10" x2="385" y2="255" class="divider"/>
   <text x="20" y="24" class="bad">避けたい例</text>
   <rect x="20" y="40" width="350" height="50" rx="6" class="redbox"/>
-  <text x="32" y="70" class="small">悪いページ：裏で「10万円送れ」を送る</text>
+  <text x="32" y="70" class="small">別の悪いサイト：裏で「10万円送れ」を送る</text>
   <path d="M195,94 L195,114" class="redarrow"/>
   <rect x="20" y="118" width="350" height="50" rx="6" class="screen"/>
   <text x="32" y="140" class="small muted">利用者のブラウザ（銀行にログイン中）</text>
@@ -43,7 +43,7 @@
 
   <text x="400" y="24" class="good">改善例</text>
   <rect x="400" y="40" width="340" height="50" rx="6" class="redbox"/>
-  <text x="412" y="70" class="small">悪いページ：裏で「10万円送れ」を送る</text>
+  <text x="412" y="70" class="small">別の悪いサイト：裏で「10万円送れ」を送る</text>
   <path d="M570,94 L570,114" class="greenarrow"/>
   <rect x="400" y="118" width="340" height="50" rx="6" class="screen"/>
   <text x="412" y="140" class="small muted">利用者のブラウザ</text>

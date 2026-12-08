@@ -460,7 +460,7 @@ nav_order: 8
 ### 自動化系
 
 - [ ] **Dependabot / Renovate** で依存自動更新 PR
-  - patch / minor は auto-merge 設定可（テスト緑なら）
+  - patch / minor は auto-merge 設定可（テスト緑なら）。ただし version updates には `cooldown` を付け、公開直後の版は入れない（security updates は cooldown の対象外）
   - major は人レビュー必須
 - [ ] **release 自動化**：`changesets` / `semantic-release` / `release-please`
   - PR マージ時に CHANGELOG 更新 → version bump → tag → npm publish を自動
@@ -606,7 +606,7 @@ nav_order: 8
 - [ ] **JWT 使うなら**：`alg: none` 拒否、署名アルゴリズム固定、`exp` 必須、署名鍵ローテーション計画
 - [ ] **メール検証**：登録時 + メアド変更時に必須
 - [ ] **パスワードリセット**：トークンは 1 回限り、有効期限 30 分以内、URL に user id 入れない
-- [ ] **2FA / MFA**：TOTP（Google Authenticator 互換）を最初から構造化、実装は後でも構造は最初から
+- [ ] **2FA / MFA**：パスキー（WebAuthn）と TOTP（Google Authenticator 互換）を最初から構造化、実装は後でも構造は最初から。SMS OTP は最後の手段、重要操作の前は再認証（[認証 第1章](security/backend/01-authentication.md)）
 - [ ] **OAuth / OIDC** で外部 IdP に寄せられるなら寄せる（自前パスワード管理は最後の手段）
 - [ ] **権限モデル**を最初に決定：RBAC / ABAC / ACL のどれか
 - [ ] **権限チェックは middleware で集約**、各 handler に `if user.isAdmin` を散らさない
@@ -693,6 +693,10 @@ nav_order: 8
 - [ ] **Socket Security** など typosquat / マルウェア検出ツール
 - [ ] **lockfile を必ずコミット**（`yarn.lock` / `package-lock.json`）
 - [ ] **`npm ci` を本番ビルドで使う**（`npm install` は lockfile を書き換える）
+- [ ] **クールダウン**：公開から数日たった版だけ入れる（npm `min-release-age`〔日〕/ pnpm `minimumReleaseAge`〔分〕/ Yarn `npmMinimalAgeGate`）。脆弱性修正は advisory で確認して例外的に早める
+- [ ] **install script を既定で動かさない**（npm は `ignore-scripts=true`、Yarn / pnpm は許可した部品だけ）
+- [ ] **数行で書ける処理のために依存を足さない**（AI に書かせれば済むものは自前で）。AI が挙げたパッケージ名は実在と評判を確かめる
+- 詳しくは [使っている部品が汚染される（サプライチェーン）](security/backend/13-supply-chain.md)
 - [ ] **依存追加 PR は人がレビュー**（自動マージしない、minor でも）
 - [ ] **SBOM（CycloneDX / SPDX）生成**を CI に
 

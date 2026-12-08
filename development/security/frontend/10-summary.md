@@ -32,7 +32,7 @@ nav_order: 10
 - [ ] ほかのサイトの枠に入れて表示させない札（`frame-ancestors` / `X-Frame-Options`）を付けている
 - [ ] ログイン後などの戻り先を、自分のサイトの中だけに限っている
 - [ ] 自分のページに入れたほかのサイトの枠に `sandbox` を付け、`postMessage` は送り主を確かめてから受け取っている
-- [ ] CSP を設定している（少なくとも報告だけの札から始めている）。入力欄の送り先を限る `form-action` も付けている
+- [ ] CSP を設定している（少なくとも報告だけの札から始めている）。入力欄の送り先を限る `form-action` と、プログラムの送り先を限る `connect-src` も付けている
 - [ ] `X-Content-Type-Options`・`Referrer-Policy`・`Strict-Transport-Security` を付けている
 - [ ] CORS は、必要な相手のサイトを名前で並べた一覧だけを許可している。来たサイトをそのまま書き返していない。JSONP を使っていない
 - [ ] サイト全体を `https` にし、混在コンテンツの警告が出ていない
@@ -65,7 +65,7 @@ AIに画面を作らせるときは、次のような指示を最初に渡して
   ログインの合鍵を localStorage に置かない。
   Cookie に uid などの利用者の番号や権限を入れて、それで利用者を判定しない。
 - 次のヘッダーを付ける：
-  Content-Security-Policy（frame-ancestors 'none' と form-action 'self' を含む）、X-Content-Type-Options: nosniff、
+  Content-Security-Policy（frame-ancestors 'none'、form-action 'self'、送り先を絞った connect-src を含む）、X-Content-Type-Options: nosniff、
   Referrer-Policy: strict-origin-when-cross-origin、Strict-Transport-Security。
 - ログイン後の戻り先は、自分のサイトの中の場所だけを許す。
 - 外部の script を読み込むときは integrity を付け、必要なものだけにする。

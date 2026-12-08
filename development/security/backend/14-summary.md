@@ -2,7 +2,7 @@
 title: "まとめと出典 — Webの裏側（バックエンド）のセキュリティ"
 parent: "Webの裏側（バックエンド）のセキュリティを丁寧に"
 grand_parent: "開発の心得"
-nav_order: 14
+nav_order: 15
 ---
 
 # まとめと出典
@@ -25,6 +25,7 @@ nav_order: 14
 | 第10章 エラーと記録 | （攻撃する人も画面を読む） | 中身は裏側の記録に、伏せて残す |
 | 第11章 AIへの指示 | 記録やメールの中の文を、AIへの指示として信じない | AIに持たせる力を絞り、重要な操作は人が確かめる |
 | 第12章 門番（WAF） | 典型的な攻撃の形を、入口で止める | 門番は保険。判断は中の守りで |
+| 第13章 部品（サプライチェーン） | 出たばかりの版や、AIが挙げた部品の名前を信じない | 部品を絞り、版を固定し、入れるときに動かさない |
 
 ## チェックリスト
 
@@ -33,6 +34,10 @@ nav_order: 14
 - [ ] パスワードはパスワード専用の方式（`bcrypt` / `scrypt` / `Argon2` など）で、元に戻せない形でしまっている
 - [ ] ログインの失敗が続くと、遅くなる・止まる
 - [ ] 管理者には多要素認証を必須にしている
+- [ ] パスキーを選べるようにし、SMS の数字は最後の手段にしている
+- [ ] 通知で承認する方式は、数字の入力や回数の制限で、連打による誤承認を防いでいる
+- [ ] 多要素認証の予備のコードやサポートでの解除が、正面と同じくらい固い
+- [ ] 送金・連絡先の変更・多要素認証の解除の前に、もう一度本人に確かめている
 - [ ] Cookie に利用者の番号をそのまま書いて、それで誰かを決めていない
 - [ ] 入館証は推測できない長さで、期限があり、ログアウトとパスワードの変更で無効になる
 - [ ] ログインと再設定で、会員かどうかが分からない言い方にしている
@@ -98,6 +103,15 @@ nav_order: 14
 - [ ] 公開しているサービスの手前に WAF を置き、提供元のルールの一覧を使っている
 - [ ] 最初は記録だけで動かして誤検知を確かめてから、止める設定にした
 - [ ] サーバーには、門番を通った頼みごとしか届かない
+
+### 部品（サプライチェーン）
+
+- [ ] 数行で書ける処理のために、部品を入れていない
+- [ ] AIが挙げた部品の名前は、実在と評判を確かめてから入れている
+- [ ] 出たばかりの版をすぐ入れない設定（クールダウン）がある。弱点の修正は、注意報で確かめて早めに入れる決まりがある
+- [ ] ロックファイルを保存し、CI と本番は一覧どおりにだけ入れている
+- [ ] 部品を入れたときの処理を、既定では動かさない設定にしている
+- [ ] 作る人の手元と CI に、強い鍵を置きっぱなしにしていない
 ## AI に作らせるときに頼む指示文の例
 
 AI に裏側を作らせるときは、最初にこう伝えておくと、この文章の穴の多くを避けられます。作った後の点検にも使えます。
@@ -114,6 +128,8 @@ AI に裏側を作らせるときは、最初にこう伝えておくと、こ�
 - データベースへの命令は、必ずプレースホルダ（値を分けて渡す書き方）か ORM で書き、
   文字列の連結で組み立てないでください。
 - パスワードは bcrypt か Argon2 で保存してください。
+- ログインには多要素認証を用意し、パスキー（WebAuthn）を選べるようにしてください。SMS の OTP は最後の手段にしてください。
+  送金・連絡先変更・MFA 解除などの重要操作の前には再認証を求めてください。
 - ログイン状態は、推測できないセッションIDを Cookie（HttpOnly・Secure・SameSite 付き）に入れて
   サーバー側で引いてください。Cookie に uid などの利用者の番号をそのまま入れて、それで利用者を判定しないでください。
 - ログイン・パスワード再設定・SMS 送信・メール送信・AI 呼び出しの API には回数の上限を付けてください。
@@ -127,6 +143,8 @@ AI に裏側を作らせるときは、最初にこう伝えておくと、こ�
   その AI に「社内の秘密へのアクセス」と「外部への送信」を同時に持たせないでください。
   AI に渡すツールと権限は最小にし、返金・権限変更・外部へのメール送信などは人の承認を挟んでください。
   AI の出力をそのまま SQL・シェルコマンド・HTML に使わないでください。
+- 数行で書ける処理のためにパッケージを追加せず、自分で書いてください。パッケージを追加するときは、
+  実在するか・メンテされているか・依存がいくつ増えるかを確認し、理由を報告してください。
 
 作り終えたら、上の項目ごとに、守れているか・どのファイルのどこで守っているかを一覧にして報告してください。
 また、ユーザーを二人作り、片方がもう片方のデータを読む・書き換える・消すことができないことを確かめるテストを書いてください。
@@ -140,6 +158,7 @@ AI に裏側を作らせるときは、最初にこう伝えておくと、こ�
 - OWASP Cheat Sheet Series（英語。作る人向けの手引き集）
   - 認証 — 失敗の言い方をそろえる、失敗が続いたら止める、多要素認証。<https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html>
   - パスワードの保存 — パスワード専用の、わざと時間のかかる方式（`Argon2`、`scrypt`、`bcrypt` など）を使う。<https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html>
+  - 多要素認証 — 確かめ方ごとの強さと弱さ、戻り道の固め方。<https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html>
   - 入館証（セッション）の管理 — 推測できない長さ、期限、ログアウトでの無効化。<https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html>
   - 認可 — 最初は全部だめから始める、頼みごとのたびに確かめる。<https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html>
   - 一括代入 — 受け取る項目を許可リストで決める。<https://cheatsheetseries.owasp.org/cheatsheets/Mass_Assignment_Cheat_Sheet.html>
@@ -150,12 +169,19 @@ AI に裏側を作らせるときは、最初にこう伝えておくと、こ�
   - 外を取りに行かせる攻撃の防ぎ方 — 行き先の許可リスト、内側の住所の拒否。<https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html>
   - エラーの扱い — 利用者には詳しい中身を見せない。<https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html>
   - 記録（ログ） — 残すもの・書いてはいけないもの。<https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html>
+- 米国国立標準技術研究所（NIST）「SP 800-63B-4」 — 認証の手引き。SMS や電話を使う確かめ方を「制限付き」とし、偽のサイトに強い確かめ方を選べるようにすることを求める（[第1章](01-authentication.md)）。<https://pages.nist.gov/800-63-4/sp800-63b.html>
+- MDN Web Docs「パスキー」 — 鍵がサイトの住所と結び付く仕組み（[第1章](01-authentication.md)）。<https://developer.mozilla.org/ja/docs/Web/Security/Authentication/Passkeys>
 - MDN Web Docs（ブラウザを作る団体などが書く、Web の技術の解説サイト）「Cache-Control」 — 作り置きの扱いの指示。`private` は利用者のブラウザだけに作り置きを許し、`no-store` はどこにも作り置きさせない。<https://developer.mozilla.org/ja/docs/Web/HTTP/Reference/Headers/Cache-Control>、作り置きの全体像は「HTTP キャッシュ」<https://developer.mozilla.org/ja/docs/Web/HTTP/Guides/Caching>
 - OWASP「Top 10 for LLM Applications」の LLM01「Prompt Injection」 — AIへの指示の紛れ込みの説明と守り方（[第11章](11-prompt-injection.md)）。<https://genai.owasp.org/llmrisk/llm01-prompt-injection/>、作る人向けの手引き <https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html>
 - LevelBlue（Trustwave SpiderLabs）「Rogue AI Agents In Your SOCs and SIEMs – Indirect Prompt Injection via Log Files」（2025年） — 記録の `User-Agent` 欄に書いた指示で、記録を分析するAIの報告を変えた実験（[第11章](11-prompt-injection.md)）。<https://www.levelblue.com/blogs/spiderlabs-blog/rogue-ai-agents-in-your-socs-and-siems-indirect-prompt-injection-via-log-files>
 - 「EchoLeak: The First Real-World Zero-Click Prompt Injection Exploit in a Production LLM System」（2025年） — メール一通で Microsoft 365 Copilot から情報を持ち出せた穴（CVE-2025-32711）の論文（[第11章](11-prompt-injection.md)）。<https://arxiv.org/abs/2509.10540>
 - Invariant Labs「GitHub MCP Exploited: Accessing private repositories via MCP」（2025年） — 公開の作業依頼に仕込んだ指示で、非公開の置き場の中身が漏れた例（[第11章](11-prompt-injection.md)）。<https://invariantlabs.ai/blog/mcp-github-vulnerability>
 - Simon Willison「The lethal trifecta for AI agents」（2025年） — 秘密に触れる・外の文字を読む・外へ送る、の三つがそろう危険（[第11章](11-prompt-injection.md)）。<https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/>
+- 部品（サプライチェーン）（[第13章](13-supply-chain.md)）
+  - CISA「Widespread Supply Chain Compromise Impacting npm Ecosystem」（2025年9月） — 自分で広がる仕掛け（Shai-Hulud）の注意喚起。<https://www.cisa.gov/news-events/alerts/2025/09/23/widespread-supply-chain-compromise-impacting-npm-ecosystem>
+  - Elastic Security Labs「Shai-Hulud strikes again: CHAINDROP worm hits 400+ npm packages」（2026年8月）。<https://www.elastic.co/security-labs/threat-command/shai-hulud-chaindrop-npm-supply-chain>
+  - Socket「Slopsquatting」 — AIが挙げる架空の部品名を悪用する手口。<https://socket.dev/blog/slopsquatting-how-ai-hallucinations-are-fueling-a-new-class-of-supply-chain-attacks>
+  - クールダウンの設定：npm `min-release-age` <https://docs.npmjs.com/cli/v11/using-npm/config>、pnpm `minimumReleaseAge` <https://pnpm.io/settings>、Yarn `npmMinimalAgeGate`・`enableScripts` <https://yarnpkg.com/configuration/yarnrc>、Dependabot `cooldown`（ふだんの更新だけに効き、弱点の修正には効かない） <https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference>
 - WAF（[第12章](12-waf.md)）
   - OWASP「Virtual Patching Cheat Sheet」 — 弱点を直すまでの間、入口で止めて時間を稼ぐ考え方。<https://cheatsheetseries.owasp.org/cheatsheets/Virtual_Patching_Cheat_Sheet.html>
   - OWASP Core Rule Set — 多くの WAF で使える、攻撃の形の一覧。<https://coreruleset.org/>
@@ -167,4 +193,4 @@ AI に裏側を作らせるときは、最初にこう伝えておくと、こ�
 
 ---
 
-← 前の章：[第12章 入口の門番（WAF）を、安い保険として置く](12-waf.md) ／ [目次へ](README.md)
+← 前の章：[第13章 使っている部品が汚染される（サプライチェーン）](13-supply-chain.md) ／ [目次へ](README.md)

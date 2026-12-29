@@ -54,6 +54,16 @@ nav_order: 91
 - web.dev「[ログイン フォームのベスト プラクティス](https://web.dev/articles/sign-in-form-best-practices?hl=ja)」 — 入力を重複させない、表示の切り替え
 - GOV.UK Design System「[Passwords](https://design-system.service.gov.uk/patterns/passwords/)」 — 貼り付け、長さの下限、定期変更を求めない
 
+**入力欄の属性（第10章）**
+
+- MDN — [inputmode 属性](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/inputmode)、[input type="tel"](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/tel)、[autocomplete 属性](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/autocomplete)、[datalist 要素](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/datalist)、[enterkeyhint 属性](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/enterkeyhint)、[autocapitalize 属性](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/autocapitalize) — 属性ごとの値と動き（英語）
+- WHATWG「[HTML Living Standard — Autofill](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofill)」 — autocomplete の値の一覧
+- Chrome for Developers — [Chrome の自動入力で日本語のふりがなに対応](https://developer.chrome.com/blog/japanese-phonetic-name-autofill?hl=ja)、[WebOTP API](https://developer.chrome.com/docs/identity/web-apis/web-otp)
+- GOV.UK — [Why the GOV.UK Design System team changed the input type for numbers](https://technology.blog.gov.uk/2020/02/24/why-the-gov-uk-design-system-team-changed-the-input-type-for-numbers/)、[Phone numbers](https://design-system.service.gov.uk/patterns/phone-numbers/)、[Dates](https://design-system.service.gov.uk/patterns/dates/)、[Date input](https://design-system.service.gov.uk/components/date-input/)
+- web.dev — [住所と支払いのフォームのベスト プラクティス](https://web.dev/articles/payment-and-address-form-best-practices?hl=ja)、[SMS OTP フォームのベスト プラクティス](https://web.dev/articles/sms-otp-form?hl=ja)、[パスキーのフォーム自動入力](https://web.dev/articles/passkey-form-autofill?hl=ja)
+- W3C「[ARIA Authoring Practices Guide — Combobox Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/)」 — 候補を出す入力欄のキーボード操作
+- 日本郵便「[郵便番号データダウンロード](https://www.post.japanpost.jp/service/search/zipcode/download/)」 — 郵便番号データと郵便番号・デジタルアドレス API
+
 ## NN/g（ニールセン・ノーマン・グループ）の記事
 
 英語です。原則の名前と要点だけ押さえれば十分で、本文はブラウザの翻訳で読めます。

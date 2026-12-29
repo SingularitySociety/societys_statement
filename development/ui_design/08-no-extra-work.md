@@ -121,6 +121,8 @@ NIST は、大文字・数字・記号の組み合わせを強制してはなら
 
 自分のサービスの入力欄を、一つずつ「これは利用者にしか分からないことか？」と問います。システムが分かること、前に聞いたこと、書き方の違い、で突き返している欄が、直す場所です。ログインと登録の画面は、上の表の六つをそのまま当ててください。
 
+この章の原則を、入力欄の属性でどう実現するか（スマホのキーボード、ブラウザの自動入力、郵便番号からの住所、確認コードなど）は、[第10章](10-input-helpers.md)にまとめています。
+
 ## 出典
 
 - Apple「Human Interface Guidelines」 — [データの入力](https://developer.apple.com/jp/design/human-interface-guidelines/entering-data)、[取り消し/やり直し](https://developer.apple.com/jp/design/human-interface-guidelines/undo-and-redo)

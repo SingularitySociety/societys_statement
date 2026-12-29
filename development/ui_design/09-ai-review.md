@@ -107,4 +107,4 @@ AI が画面を出したら、コードを読む前に画面を開いて、次�
 
 ---
 
-付録 → [用語ミニ辞典](apx-a-glossary.md) ／ [出典と書籍](apx-b-sources.md)
+次の章 → [入力を楽にする仕組み](10-input-helpers.md) ／ 付録 → [用語ミニ辞典](apx-a-glossary.md) ／ [出典と書籍](apx-b-sources.md)

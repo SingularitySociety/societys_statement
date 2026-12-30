@@ -122,7 +122,7 @@ Web アプリケーションの弱点の世界標準の一覧である OWASP Top
 - [クラウド設定・鍵管理系](security-cloud.md) — SSRF で狙われるメタデータ、IAM の最小権限
 - [サプライチェーン系](security-supply-chain.md) — 使っている製品や部品の脆弱性
 
-**このサイトの関連記事**
+**関連記事**
 - [Webの裏側（バックエンド）のセキュリティを丁寧に](backend/README.md) — この分野を一から順に学ぶ連載
 - [AI のハッキング道具 ARTEX から会社のサイトを守る 7 つの対策](https://singularitysociety.org/articles/blog/2026-12-30-artex-defense-for-non-engineers/) — IDOR の確かめ方、ログインの固め方、回数の制限
 - [脆弱性診断という仕事](https://singularitysociety.org/articles/blog/2026-12-28-security-job-vulnerability-assessment/) — 弱点を漏れなく見つけ、開発者が直せる形で渡す

@@ -117,7 +117,7 @@ XSS で盗まれるのは Cookie だけではありません。`HttpOnly` の Co
 - [サプライチェーン系](security-supply-chain.md) — npm などの部品や CDN の汚染
 - [なりすまし・フィッシング系](security-phishing.md) — オープンリダイレクトを使った誘導、パスキー
 
-**このサイトの関連記事**
+**関連記事**
 - [Webの表側（フロントエンド）のセキュリティを丁寧に](frontend/README.md) — この分野を一から順に学ぶ連載
 - [AI のハッキング道具 ARTEX から会社のサイトを守る 7 つの対策](https://singularitysociety.org/articles/blog/2026-12-30-artex-defense-for-non-engineers/) — ブラウザーに配るコードとソースマップの鍵の確認、回数の制限
 - [防御専用 AI の時代](https://singularitysociety.org/articles/blog/2026-12-22-defense-only-ai/) — AI が穴を見つける速さと、直して出す速さ

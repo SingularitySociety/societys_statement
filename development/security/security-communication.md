@@ -143,7 +143,7 @@ nav_order: 3
 - [クラウド設定・鍵管理系](security-cloud.md) — 鍵やトークンの置き忘れ、公開設定のミス
 - [内部不正系](security-insider.md) — 退職者の残ったアカウントや連携
 
-**このサイトのブログ（セキュリティ）**
+**ブログ（セキュリティ）**
 - [金曜の夜、私物の iPhone が盗まれた（小説と解説）](https://singularitysociety.org/articles/blog/2026-12-29-slack-takeover-story/) — 盗まれたスマホから会社の Slack が乗っ取られる 60 時間
 - [土曜の午後、スマホが「圏外」になった（小説と解説）](https://singularitysociety.org/articles/blog/2026-12-29-sim-swap-story/) — 電話番号ごと乗っ取られる SIM スワップ
 - [請求書は、いつもの相手のメールで届いた（小説と解説）](https://singularitysociety.org/articles/blog/2026-12-29-bec-invoice-story/) — 受信ルールで隠された乗っ取り

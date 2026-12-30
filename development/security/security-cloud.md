@@ -111,7 +111,7 @@ AWS、Google Cloud、Microsoft Azure などのクラウドでは、ファイル�
 - [コミュニケーション基盤系](security-communication.md) — アカウントの乗っ取り、MFA
 - [サプライチェーン系](security-supply-chain.md) — 委託先や CI の部品からの鍵の漏えい
 
-**このサイトの関連記事**
+**関連記事**
 - [AWS で実践するペネトレーションテスト](https://singularitysociety.org/articles/blog/2026-12-28-aws-security-penetration-test/) — 漏れたアクセスキー 1 本から、どこまで届くかを試す
 - [ペネトレーションテストとレッドチームの仕事](https://singularitysociety.org/articles/blog/2026-12-28-security-job-penetration-test/) — 攻撃者として「目的」に届くかを試す。頼む前に決めること
 - [AWS で実践する SOC](https://singularitysociety.org/articles/blog/2026-12-28-aws-security-soc/) — GuardDuty、Security Hub、CloudTrail で警報を集めて見分けて止める

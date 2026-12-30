@@ -155,7 +155,7 @@ Microsoft は 2022 年 7 月、この手口の大規模な攻撃が 2021 年 9 �
 - [マルウェア系](security-malware.md) — 添付やリンクからの感染、Cookie を盗む情報窃取型マルウェア
 - [物理・アナログ系](security-physical.md) — のぞき見、盗難、人をだます手口の物理の面
 
-**このサイトのブログ（セキュリティ）**
+**ブログ（セキュリティ）**
 - [請求書は、いつもの相手のメールで届いた（小説と解説）](https://singularitysociety.org/articles/blog/2026-12-29-bec-invoice-story/) — 取引先のメールの乗っ取りと、振込先の書き換え
 - [画面の中の社長は、本物の声で話した（小説と解説）](https://singularitysociety.org/articles/blog/2026-12-29-fake-ceo-video-call-story/) — ニセ社長の LINE とディープフェイクのビデオ会議
 - [土曜の午後、スマホが「圏外」になった（小説と解説）](https://singularitysociety.org/articles/blog/2026-12-29-sim-swap-story/) — SMS のコードが奪われる SIM スワップ

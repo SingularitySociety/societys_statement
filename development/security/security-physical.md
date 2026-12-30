@@ -129,7 +129,7 @@ nav_order: 11
 - [内部不正系](security-insider.md) — 正規の権限を持つ人の持ち出し
 - [マルウェア系](security-malware.md) — USB 機器からの感染
 
-**このサイトのブログ（セキュリティ）**
+**ブログ（セキュリティ）**
 - [金曜の夜、私物の iPhone が盗まれた（小説と解説）](https://singularitysociety.org/articles/blog/2026-12-29-slack-takeover-story/) — パスコードを見られた iPhone から、会社の Slack が乗っ取られる
 - [オフィスのない会社のセキュリティ](https://singularitysociety.org/articles/blog/2026-12-29-remote-company-security/) — 会社の端末に切り替える時期、MDM、暗号化、紛失時の手順
 - [個人と少人数のチームのマルウェア対策](https://singularitysociety.org/articles/blog/2026-12-29-malware-protection-small-teams/) — EDR の選び方

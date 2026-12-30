@@ -251,6 +251,7 @@ has_children: true
 - [なりすまし・フィッシング系の攻撃と対策](security-phishing.md)
 - [Web の表側（フロントエンド）のセキュリティを丁寧に](frontend/README.md) — エンジニアでない人向けに一から
 - [Web の裏側（バックエンド）のセキュリティを丁寧に](backend/README.md) — エンジニアでない人向けに一から
+- [オフィスのない会社のセキュリティ（教材）](remote-company/README.md) — 数人から 100 人までの会社が、ID、端末、開発、AI エージェント、顧客のデータを、時期ごとにゼロから固める教材
 - [セキュリティ教育（動画とテスト）](https://singularitysociety.org/learn/security/lectures/) — 詐欺・乗っ取り・情報漏えいから身を守る短い動画と確認テスト
 - [セキュリティの記事の一覧（ブログ）](https://singularitysociety.org/articles/blog/security/)
 - [ブートキャンプ](https://singularitysociety.github.io/societys_statement/bootcamp.html)
